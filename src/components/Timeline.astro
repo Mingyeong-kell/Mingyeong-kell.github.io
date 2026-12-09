@@ -12,12 +12,14 @@ const { items, lang } = Astro.props;
 <ol class="timeline">
   {items.map((i) => (
     <li class:list={{ current: !i.end || i.expected, 'is-draft': i.isDraft }}>
-      {i.logo && <img class="logo" src={asset(i.logo)} alt="" loading="lazy" />}
       <div class="period">{formatRange(i.start, i.end, lang, i.expected)} <DraftNote lang={lang} show={!!i.isDraft} /></div>
-      <h3>{tr(i.title, lang)}</h3>
-      <p class="org">{i.url ? <a href={i.url} target="_blank" rel="noopener">{tr(i.org, lang)}</a> : tr(i.org, lang)}</p>
-      {i.sub && <p class="sub">{i.sub}</p>}
-      {i.bullets && i.bullets.length > 0 && <ul>{i.bullets.map((b) => <li>{tr(b, lang)}</li>)}</ul>}
+      <div>
+        {i.logo && <img class="logo" src={asset(i.logo)} alt="" loading="lazy" />}
+        <h3>{tr(i.title, lang)}</h3>
+        <p class="org">{i.url ? <a href={i.url} target="_blank" rel="noopener">{tr(i.org, lang)}</a> : tr(i.org, lang)}</p>
+        {i.sub && <p class="sub">{i.sub}</p>}
+        {i.bullets && i.bullets.length > 0 && <ul>{i.bullets.map((b) => <li>{tr(b, lang)}</li>)}</ul>}
+      </div>
     </li>
   ))}
 </ol>

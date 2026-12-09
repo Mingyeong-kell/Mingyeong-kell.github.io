@@ -41,13 +41,18 @@ export const ResearchSchema = z.object({
   since: YM,
   title: L,
   summary: L,
-  overview: L,
-  objective: L,
+  purpose: L.optional(), // one-line aim shown on Home
+  overview: L.optional(),
+  objective: L.optional(),
   methods: z.array(z.string()).default([]),
   pipeline: z.array(z.string()).default([]),
   keywords: z.array(z.string()).default([]),
   areas: z.array(z.string()).default([]),
   figure: Figure,
+  methodsShort: z.array(z.string()).default([]), // 3-5 key methods shown in the list
+  related: z.array(z.string()).default([]), // ids of conferences / publications from this project
+  icon: z.string().default('target'), // concept icon shown when there is no approved figure
+  featured: z.boolean().default(false), // show on Home (max 3)
   github: LinkStr,
   details: L.optional(),
 });
@@ -91,8 +96,11 @@ export const ConferenceSchema = z.object({
   authors: z.array(z.string()).default([]),
   event: z.string(),
   eventUrl: LinkStr,
+  presenter: z.string().default(''), // presenting author, exactly as in `authors`; leave '' if not confirmed
+  eventShort: z.string().default(''), // official abbreviation shown on screen; `event` keeps the full name
   location: z.string().default(''),
   scope: z.enum(['international', 'domestic']).optional(),
+  projects: z.array(z.string()).default([]),
   poster: LinkStr,
   slides: LinkStr,
   award: z.string().default(''),
@@ -105,6 +113,7 @@ export const NewsSchema = z.object({
     .enum(['presentation', 'project', 'accepted', 'published', 'award', 'program', 'education', 'other'])
     .default('other'),
   text: L,
+  short: L.optional(), // one-line version for Home highlights
   link: LinkStr,
 });
 
@@ -142,20 +151,15 @@ const SkillsSchema = z.object({
 
 const InterestsSchema = z.object({
   statement: L,
-  layers: z.array(
-    z.object({
-      id: z.string(),
-      label: L,
-      caption: L,
-      items: z.array(z.object({ id: z.string(), name: L, note: L.optional() })),
-    }),
-  ),
+  areas: z.array(z.object({ id: z.string(), name: L, keywords: L.optional() })),
+  applications: z.array(L).default([]),
 });
 
 const ProfileSchema = z.object({
   name: z.object({ en: z.string(), ko: z.string().default('') }),
   authorAliases: z.array(z.string()).default([]),
   position: L,
+  program: L.optional(),
   department: L,
   university: L,
   campus: L.optional(),
@@ -171,6 +175,8 @@ const ProfileSchema = z.object({
     linkedin: Url,
   }),
   cvPdf: Url,
+  headline: L.optional(),
+  intro: L.optional(),
   about: L,
   openTo: L.optional(),
 });
@@ -263,8 +269,13 @@ export const getConferences = () =>
   );
 export type Conference = ReturnType<typeof getConferences>[number];
 
+const NEWS_RANK: Record<string, number> = { published: 0, accepted: 1, award: 2, presentation: 3 };
 export const getNews = () =>
-  memo('news', () => loadList('news', NewsSchema).sort((a, b) => b.date.localeCompare(a.date)));
+  memo('news', () =>
+    loadList('news', NewsSchema).sort(
+      (a, b) => b.date.localeCompare(a.date) || (NEWS_RANK[a.type] ?? 9) - (NEWS_RANK[b.type] ?? 9),
+    ),
+  );
 
 const byStartDesc = <T extends { start: string; end: string }>(a: T, b: T) =>
   (b.end || '9999').localeCompare(a.end || '9999') || b.start.localeCompare(a.start);
@@ -280,9 +291,5 @@ export type News = ReturnType<typeof getNews>[number];
 
 /** Flat lookup: interest id -> localized name. */
 export function interestName(id: string): Localized {
-  for (const layer of getInterests().layers) {
-    const hit = layer.items.find((i) => i.id === id);
-    if (hit) return hit.name;
-  }
-  return id;
+  return getInterests().areas.find((a) => a.id === id)?.name ?? id;
 }

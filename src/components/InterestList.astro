@@ -1,0 +1,16 @@
+---
+/** Research interests: four areas, each with a short keyword line (interests.yaml). */
+import { tr, type Lang } from '../i18n/ui';
+import { getInterests } from '../lib/data';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const areas = getInterests().areas;
+---
+<ul class="interests">
+  {areas.map((a) => (
+    <li>
+      <span class="interest-name">{tr(a.name, lang)}</span>
+      {a.keywords && <span class="interest-kw">{tr(a.keywords, lang)}</span>}
+    </li>
+  ))}
+</ul>

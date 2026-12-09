@@ -1,0 +1,10 @@
+---
+/** A project's figure — rendered ONLY when an approved, published figure is set. */
+import { asset, tr, type Lang } from '../i18n/ui';
+import type { Research } from '../lib/data';
+interface Props { project: Research; lang: Lang; class?: string }
+const { project: r, lang } = Astro.props;
+---
+{r.figure?.src && (
+  <img class:list={['project-figure', Astro.props.class]} src={asset(r.figure.src)} alt={tr(r.figure.alt, lang) || tr(r.title, lang)} loading="lazy" decoding="async" />
+)}

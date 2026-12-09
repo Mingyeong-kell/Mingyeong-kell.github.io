@@ -20,7 +20,7 @@ const active = profiles.filter((x) => L[x.key]);
   <header class="page-head"><h1>{t.title}</h1><p class="lede">{t.intro}</p></header>
 
   <section class="section">
-    <p class="eyebrow">{ui[lang].email}</p>
+    <h2 class="section-h">{ui[lang].email}</h2>
     {L.email ? <p class="big-email"><a href={`mailto:${L.email}`}>{L.email}</a></p> : <p class="empty">{t.noEmail}</p>}
   </section>
 
@@ -37,7 +37,7 @@ const active = profiles.filter((x) => L[x.key]);
 
   {active.length > 0 && (
     <section class="section">
-      <div class="section-title"><h2>{t.profiles}</h2></div>
+      <h2 class="section-h">{t.profiles}</h2>
       <ul class="meta-list">
         {active.map((x) => <li><Icon name={x.icon} /><a href={L[x.key]} target="_blank" rel="noopener me">{x.label}</a></li>)}
       </ul>

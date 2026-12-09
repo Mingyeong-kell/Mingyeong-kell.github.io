@@ -14,7 +14,7 @@ const years = [...new Set(news.map((n) => n.date.slice(0, 4)))];
   <header class="page-head"><h1>{t.title}</h1><p class="lede">{t.intro}</p></header>
   {news.length === 0 ? <EmptyState text={t.empty} /> : years.map((y) => (
     <section class="section">
-      <div class="section-title"><h2>{y}</h2></div>
+      <h2 class="section-h">{y}</h2>
       <NewsList items={news.filter((n) => n.date.startsWith(y))} lang={lang} />
     </section>
   ))}

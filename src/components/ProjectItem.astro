@@ -1,0 +1,27 @@
+---
+/**
+ * One research project as a plain list entry:
+ *   brief (Home):     Title / one-line purpose
+ *   full (Research):  [figure, only if approved] Title / one-sentence summary / Methods / Details →
+ */
+import ProjectVisual from './ProjectVisual.astro';
+import DraftNote from './DraftNote.astro';
+import { href, tr, ui, type Lang } from '../i18n/ui';
+import type { Research } from '../lib/data';
+interface Props { project: Research; lang: Lang; variant?: 'brief' | 'full' }
+const { project: r, lang, variant = 'full' } = Astro.props;
+const t = ui[lang].research;
+const url = href(lang, `research/${r.id}/`);
+const methods = r.methodsShort.length ? r.methodsShort : r.methods;
+---
+<li class:list={['project', variant, { 'has-figure': !!r.figure?.src, 'is-draft': r.isDraft }]}>
+  {r.figure?.src && <a href={url} tabindex="-1" aria-hidden="true"><ProjectVisual project={r} lang={lang} /></a>}
+  <div>
+    <h3 class="project-title"><a href={url}>{tr(r.title, lang)}</a> <DraftNote lang={lang} show={r.isDraft} /></h3>
+    {variant === 'full' && <p class="project-summary">{tr(r.summary, lang)}</p>}
+    {variant === 'full'
+      ? <p class="project-meta"><span>{t.methods}:</span> {methods.join(', ')}</p>
+      : <p class="project-purpose">{tr(r.purpose ?? r.summary, lang)}</p>}
+    {variant === 'full' && <a class="project-more" href={url}>{t.details} →</a>}
+  </div>
+</li>

@@ -1,51 +1,41 @@
 ---
+/**
+ * Research — a plain project list separated by thin rules.
+ * A figure appears only for projects with an approved, published figure.
+ */
 import Base from '../layouts/Base.astro';
-import Icon from '../components/Icon.astro';
-import ResearchFigure from '../components/ResearchFigure.astro';
-import DraftNote from '../components/DraftNote.astro';
-import InterestMap from '../components/InterestMap.astro';
-import { href, tr, ui, formatDate, type Lang } from '../i18n/ui';
-import { getInterests, getResearch, interestName } from '../lib/data';
+import ProjectItem from '../components/ProjectItem.astro';
+import { href, ui, type Lang } from '../i18n/ui';
+import { getInterests, getResearch } from '../lib/data';
+import { tr } from '../i18n/ui';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = ui[lang].research;
 const research = getResearch();
-const pad = (n: number) => String(n).padStart(2, '0');
+const areas = getInterests().areas;
+const apps = getInterests().applications;
 ---
 <Base lang={lang} active="research" title={t.title} description={t.intro}>
   <header class="page-head">
     <h1>{t.title}</h1>
-    <p class="statement">{tr(getInterests().statement, lang)}</p>
     <p class="lede">{t.intro}</p>
   </header>
 
   <section class="section" aria-labelledby="interests">
-    <div class="section-title"><h2 id="interests">{ui[lang].home.interests}</h2></div>
-    <InterestMap lang={lang} />
+    <h2 id="interests" class="section-h">{ui[lang].home.interests}</h2>
+    <dl class="interest-dl">
+      {areas.map((a) => <><dt>{tr(a.name, lang)}</dt><dd>{a.keywords ? tr(a.keywords, lang) : ''}</dd></>)}
+    </dl>
+    {apps.length > 0 && <p class="applications"><span>{t.applications}</span> {apps.map((a) => tr(a, lang)).join(' · ')}</p>}
   </section>
 
-  {research.length > 0 && (
-    <div class="section-title"><h2>{t.projects}</h2></div>
+  <h2 class="section-h">{t.projects}</h2>
+  {research.length === 0 ? (
+    <p class="empty">
+      {t.emptyBefore}<a href={href(lang, 'publications/')}>{ui[lang].nav.publications}</a>{t.emptyMid}<a href={href(lang, 'conferences/')}>{ui[lang].nav.conferences}</a>{t.emptyAfter}
+    </p>
+  ) : (
+    <ul class="project-list full">{research.map((r) => <ProjectItem project={r} lang={lang} variant="full" />)}</ul>
   )}
-  {research.map((r, i) => (
-    <article class:list={['research-card', { 'is-draft': r.isDraft }]} id={r.id}>
-      <p class="eyebrow">Research {pad(i + 1)} <DraftNote lang={lang} show={r.isDraft} /></p>
-      <h2><a href={href(lang, `research/${r.id}/`)}>{tr(r.title, lang)}</a></h2>
-      <div class="research-meta" style="margin-bottom:.9rem">
-        <span class:list={['status-dot', r.status]}>{t.statusLabel[r.status]}</span>
-        {r.since && <><span class="sep">|</span><span>{t.since} {formatDate(r.since, lang)}</span></>}
-        <span class="sep">|</span>
-        <span>{r.areas.map((a) => tr(interestName(a), lang)).join(' · ')}</span>
-      </div>
-      <ResearchFigure project={r} lang={lang} compact />
-      <p>{tr(r.overview, lang)}</p>
-      <dl class="dl">
-        <dt>{t.objective}</dt><dd>{tr(r.objective, lang)}</dd>
-        <dt>{t.methods}</dt><dd>{r.methods.map((m) => <span class="tag">{m}</span>)}</dd>
-      </dl>
-      <a href={href(lang, `research/${r.id}/`)} class="btn">{t.readMore}<Icon name="arrowRight" size={14} /></a>
-    </article>
-  ))}
-
-  {research.length > 0 && <p class="notice">{t.privacy}</p>}
+  <p class="fine-print">{t.privacy}</p>
 </Base>

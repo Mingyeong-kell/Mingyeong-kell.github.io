@@ -1,19 +1,17 @@
 ---
-import { href, tr, ui, type Lang } from '../i18n/ui';
-import { getProfile, getSite } from '../lib/data';
+import { href, ui, type Lang } from '../i18n/ui';
+import { getProfile } from '../lib/data';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = ui[lang];
 const p = getProfile();
-const site = getSite();
 const year = new Date().getFullYear();
 const updated = new Date().toISOString().slice(0, 10);
 ---
 <footer class="site-footer">
   <div class="container row">
     <div>
-      <div>© {year} {lang === 'ko' && p.name.ko ? p.name.ko : p.name.en} · <em>{tr(site.tagline, lang)}</em></div>
-      <div>{t.footer.updated}: <time datetime={updated}>{updated}</time></div>
+      © {year} {lang === 'ko' && p.name.ko ? p.name.ko : p.name.en} · {t.footer.updated}: <time datetime={updated}>{updated}</time>
     </div>
     <div class="footer-links">
       <a href={href(lang, 'contact/')}>{t.nav.contact}</a>

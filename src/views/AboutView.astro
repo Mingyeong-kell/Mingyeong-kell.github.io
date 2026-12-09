@@ -1,0 +1,46 @@
+---
+/** About — the longer biography, research interests with keywords, and education. */
+import Base from '../layouts/Base.astro';
+import { formatRange, href, tr, ui, type Lang } from '../i18n/ui';
+import { getEducation, getInterests, getProfile } from '../lib/data';
+import { md } from '../lib/format';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const p = getProfile();
+const areas = getInterests().areas;
+const apps = getInterests().applications;
+const edu = getEducation();
+---
+<Base lang={lang} active="about" title={t.nav.about} description={tr(p.intro, lang)}>
+  <header class="page-head"><h1>{t.nav.about}</h1></header>
+
+  <section class="section">
+    <div class="prose" set:html={md(tr(p.about, lang))} />
+  </section>
+
+  <section class="section" aria-labelledby="ab-int">
+    <h2 id="ab-int" class="section-h">{t.home.interests}</h2>
+    <ul class="interest-rows">
+      {areas.map((a) => (
+        <li><strong>{tr(a.name, lang)}</strong>{a.keywords && <span class="muted"> — {tr(a.keywords, lang)}</span>}</li>
+      ))}
+    </ul>
+    {apps.length > 0 && <p class="applications"><span>{t.research.applications}</span> {apps.map((a) => tr(a, lang)).join(' · ')}</p>}
+  </section>
+
+  <section class="section" aria-labelledby="ab-edu">
+    <div class="section-title">
+      <h2 id="ab-edu" class="section-h">{t.exp.education}</h2>
+      <a href={href(lang, 'experience/')}>{t.nav.experience} →</a>
+    </div>
+    <ul class="edu-rows">
+      {edu.map((e) => (
+        <li><span class="when">{formatRange(e.start, e.end, lang, e.expected)}</span><span><strong>{tr(e.degree, lang)}</strong>, {tr(e.institution, lang)}</span></li>
+      ))}
+    </ul>
+    {apps.length > 0 && <p class="applications"><span>{t.research.applications}</span> {apps.map((a) => tr(a, lang)).join(' · ')}</p>}
+  </section>
+
+  <p><a href={href(lang, 'contact/')}>{t.nav.contact} →</a></p>
+</Base>

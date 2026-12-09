@@ -40,8 +40,8 @@ academic-website/
 │  ├─ data/                  ← ★ 평소에는 여기만 수정합니다
 │  │  ├─ site.yaml           사이트 주소, 제목, 표시 설정 (심사 중 논문 표시 여부 등)
 │  │  ├─ profile.yaml        이름·소속·사진·이메일·링크·CV PDF·자기소개
-│  │  ├─ interests.yaml      연구 관심 분야 (데이터 → 방법론 → 목표 구조)
-│  │  ├─ research.yaml       연구 프로젝트 (현재 비어 있음, 추가하면 상세 페이지 자동 생성)
+│  │  ├─ interests.yaml      연구 관심 분야 4개 (이름 + 키워드)
+│  │  ├─ research.yaml       연구 프로젝트 (비어 있으면 안내 문구만 표시)
 │  │  ├─ publications.yaml   논문
 │  │  ├─ conferences.yaml    학회 발표 (Oral / Poster)
 │  │  ├─ news.yaml           소식 (학회 발표·연구 시작·논문 게재 등 있었던 일)
@@ -111,13 +111,15 @@ Publications는 해외 연구자 홈페이지의 전통적인 방식으로 구�
 - `format`: `oral` / `poster` / `invited`
 - `date`: 학회(또는 발표) 날짜. 화면에는 월만 표시됩니다.
 - `authors`: 초록에 실린 순서대로. 본인 이름은 자동 강조.
+- `presenter`: 실제 발표자(저자 목록과 같은 철자). 확인되지 않으면 `""`로 비워 두세요. 다른 사람이 발표한 경우에만 화면에 "Presented by …"가 표시됩니다.
+- `event`: 학회 공식 전체 명칭(CV와 마우스오버에 표시). `eventShort`: 공식 약칭(예: `IFOS 2026`)으로, 페이지에는 이 이름이 보입니다.
 - 발표 형식이 확실하지 않은 발표는 `src/data/private/conferences.yaml`에 두었다가, 확인되면 옮깁니다.
 
 현재 등록: 구연 3건(Politzer 2026, 대한이비인후과학회 2026 추계, IFOS 2026), 포스터 3건(APCMBE 2026, 대한의용생체공학회 2026 춘계, ICORL 2026).
 
 ### 3.3 News — 있었던 일 기록하기
 학회 발표, 연구 시작, 논문 게재, 수상, 프로그램 참여 등은 모두 `src/data/news.yaml`에 한 줄씩 추가합니다.
-화면에는 `2026.12  내용` 형식으로 최신순으로 표시되고, Home의 Recent News에는 최근 5개(`site.yaml`의 `home.newsCount`)가 나옵니다.
+화면에는 `2026.12  내용` 형식으로 최신순으로 표시되고, Home의 Recent News에는 최근 3개(`site.yaml`의 `home.newsCount`)가 나옵니다. 문장은 **날짜 + 핵심 한 줄**로 짧게 쓰세요.
 
 ```yaml
 - id: 2026-10-oral              # 겹치지 않는 아무 이름
@@ -128,11 +130,20 @@ Publications는 해외 연구자 홈페이지의 전통적인 방식으로 구�
     en: Gave an oral presentation at the **2026 Fall Meeting of ...**, Busan.
     ko: 2026 ○○학회 추계학술대회(부산)에서 구연 발표를 했습니다.
 ```
-`**굵게**`와 `[링크](https://...)`를 쓸 수 있습니다. `type`은 화면에 표시되지 않으며 나중에 분류할 때를 위한 값입니다.
+`short`에는 Home의 Recent Highlights에 나갈 한 줄 요약을 씁니다(예: `Oral presentation at IFOS 2026.`). `**굵게**`와 `[링크](https://...)`를 쓸 수 있습니다. 문장이 `[`나 `*`로 **시작하면** 큰따옴표로 감싸야 합니다. `type`은 화면에 표시되지 않으며 나중에 분류할 때를 위한 값입니다.
 
 ### 3.4 연구 프로젝트 · 경력
-- 연구 프로젝트는 지금 비어 있어서 Research 페이지에는 연구 관심 분야만 보입니다. 나중에 공개할 프로젝트가 생기면 `docs/templates/research.example.yaml`을 `src/data/research.yaml`에 복사하세요. Home과 Research 페이지에 자동으로 추가되고 상세 페이지도 생깁니다.
+- 프로젝트는 `src/data/research.yaml`에 있고, 템플릿은 `docs/templates/research.example.yaml`입니다.
+- **Home의 Featured Research:** `featured: true`인 프로젝트 3개가 **제목 + `purpose`(한 줄 연구 목적)**로 표시됩니다. 방법론은 상세 페이지에만 나옵니다.
+- **Research 페이지:** 제목, 한 문장 설명, 방법론, 상세 링크가 얇은 구분선으로 나뉜 목록으로 나옵니다.
+- **그림:** 출판되었거나 공개가 승인된 그림을 `figure`에 넣은 프로젝트에만 표시됩니다. 비어 있으면 이미지 영역 자체가 생기지 않습니다.
 - 경력은 `docs/templates/experience.example.yaml`을 복사해서 추가합니다.
+
+### 3.4.1 Home 문구
+- **Hero:** `profile.yaml`의 `headline`(한 줄)과 `intro`(한 문장)를 씁니다. 연구 관심 분야(방법론 4개 + 키워드)와 적용 분야(정밀의료, 청각·전정 질환)는 Research 페이지 상단에 표시됩니다(`interests.yaml`의 `areas`, `applications`).
+- **About 페이지:** 긴 소개는 `profile.yaml`의 `about`에 씁니다. More → About에서 보입니다.
+- **Selected Publications:** `publications.yaml`에서 `selected: true`인 논문이 나옵니다.
+- **Recent Highlights:** news 중 type이 published, accepted, presentation, award인 최신 3개가 나옵니다.
 
 ### 3.5 프로필 사진
 1. 정사각형 사진(400×400px 이상, JPG/WebP 권장)을 `public/images/profile/`에 넣습니다.
@@ -218,7 +229,21 @@ Open Graph·Twitter 카드(공유 이미지 `public/og-default.png`), Schema.org
 - [ ] `npm run build` 성공, `npm run check:external` 통과
 - [ ] `git status`에 `src/data/private/*.yaml`이 없는지 확인
 
-## 9. 문제 해결
+## 9. 디자인 수치 바꾸기
+간격과 글자 크기는 `src/styles/global.css` 맨 위 `:root`에 모여 있습니다.
+
+| 변수 | 값 | 의미 |
+|---|---|---|
+| `--container` | 960px | 모든 페이지 공통 폭 (사이드바 없음) |
+| `--measure` | 720px | 긴 문단 최대 폭 |
+| `--photo` | 140px | Home 프로필 사진 |
+| `--fs-body` | 16px | 본문 글자 |
+| `--lh` | 1.5 (한국어 1.6) | 행간 |
+| `--s-1` / `--s-2` / `--s-3` / `--s-4` / `--s-5` | 4 / 9 / 12 / 16 / 30px | 항목 내부 / 문단 / 섹션 제목 아래 / 항목 사이 / 섹션 사이 |
+| `--top-pad` | 36px | 상단 여백 |
+| 학회·논문 항목 | 제목 16px/1.5, 저자·학회 14px/1.62, 줄 사이 6px, 항목 사이 24~26px, 연도 사이 40px | `global.css`의 conferences / publications 블록 |
+
+## 10. 문제 해결
 
 | 증상 | 해결 |
 |---|---|

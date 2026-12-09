@@ -1,36 +1,51 @@
 ---
+/** Conferences — one list grouped by year, with an All / Oral / Poster filter. */
 import Base from '../layouts/Base.astro';
 import ConfList from '../components/ConfList.astro';
-import EmptyState from '../components/EmptyState.astro';
-import { getProfile } from '../lib/data';
 import { ui, type Lang } from '../i18n/ui';
 import { getConferences } from '../lib/data';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = ui[lang].conf;
-const tp = ui[lang].pubs;
-const profile = getProfile();
 const all = getConferences();
-const groups = (['oral', 'poster', 'invited'] as const)
-  .map((f) => ({ key: f, items: all.filter((c) => c.format === f) }))
-  .filter((g) => g.items.length);
+const formats = (['oral', 'poster', 'invited'] as const)
+  .map((f) => ({ key: f, n: all.filter((c) => c.format === f).length }))
+  .filter((g) => g.n);
+const short = { oral: 'Oral', poster: 'Poster', invited: lang === 'ko' ? '초청' : 'Invited' } as const;
 ---
 <Base lang={lang} active="conferences" title={t.title} description={t.intro}>
   <header class="page-head">
     <h1>{t.title}</h1>
     <p class="lede">{t.intro}</p>
-    {all.length > 0 && (
-      <p class="pub-legend">
-        <span><strong class="me">{lang === 'ko' && profile.name.ko ? profile.name.ko : profile.name.en}</strong> {tp.legendMe}</span>
-        {groups.map((g) => <a href={`#${g.key}`}>{t[g.key]} ({g.items.length})</a>)}
-      </p>
-    )}
   </header>
 
-  {all.length === 0 ? <EmptyState text={t.empty} /> : groups.map((g) => (
-    <section class="section" id={g.key} aria-labelledby={`${g.key}-h`}>
-      <div class="section-title"><h2 id={`${g.key}-h`}>{t[g.key]}</h2></div>
-      <ConfList items={g.items} lang={lang} />
-    </section>
-  ))}
+  {all.length === 0 ? <p class="empty">{t.empty}</p> : (
+    <>
+      {formats.length > 1 && (
+        <div class="filter-tabs no-print" role="group" aria-label={t.title} id="conf-filter">
+          <button type="button" aria-pressed="true" data-f="">{t.all} ({all.length})</button>
+          {formats.map((g) => <button type="button" aria-pressed="false" data-f={g.key}>{short[g.key]} ({g.n})</button>)}
+        </div>
+      )}
+      <ConfList items={all} lang={lang} />
+    </>
+  )}
 </Base>
+
+<script>
+  const bar = document.getElementById('conf-filter');
+  bar?.addEventListener('click', (e) => {
+    const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('button');
+    if (!btn) return;
+    bar.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+    const f = btn.dataset.f;
+    document.querySelectorAll<HTMLElement>('.conf-year').forEach((year) => {
+      let n = 0;
+      year.querySelectorAll<HTMLElement>('.conf').forEach((el) => {
+        el.hidden = !!f && el.dataset.f !== f;
+        if (!el.hidden) n++;
+      });
+      year.hidden = n === 0;
+    });
+  });
+</script>

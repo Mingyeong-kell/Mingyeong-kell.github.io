@@ -1,8 +1,73 @@
 # =====================================================================
-# Research projects — currently none are listed.
-# When you add one (template: docs/templates/research.example.yaml), it
-# appears on Home and on the Research page, with its own detail page.
-# Do NOT add unpublished results, patient-level information or the
-# content of manuscripts under review.
+# Research projects (Home "Featured Research" + Research page + detail pages)
+# ---------------------------------------------------------------------
+# Written only from information that is already public (conference titles
+# and the published Frontiers in Neurology article). Do NOT add
+# unpublished results, patient data or the content of manuscripts under review.
+#
+# figure : an approved, already-published figure, e.g.
+#          { src: /images/research/x.png, alt: { en: "...", ko: "..." } }
+#          While null, no image area is rendered (never a placeholder or fake result).
+# featured: true -> shown on Home (max 3, in `order`) as title + `purpose`.
+# related : ids from conferences.yaml / publications.yaml.
 # =====================================================================
-[]
+
+- id: vestibulo-auditory-visualization
+  visibility: public
+  order: 1
+  featured: true
+  status: ongoing
+  purpose:                        # one line, shown on Home
+    en: Summarizing vestibular and auditory test results in one explainable view.
+    ko: 여러 전정·청각 검사 결과를 하나의 설명 가능한 그림으로 요약합니다.
+  title:
+    en: Visualizing Vestibulo-Auditory Function
+    ko: 전정·청각 기능 통합 시각화
+  summary:
+    en: A polar plot–based representation and 3D anatomical mapping that summarize multiple vestibular and auditory test results in one explainable view.
+    ko: 여러 전정·청각 검사 결과를 하나의 설명 가능한 그림으로 요약하는 극좌표 기반 표현과 3D 해부학적 매핑을 개발합니다.
+  keywords: [Polar plot, 3D mapping, Explainable AI]
+  methodsShort: [Polar plot visualization, 3D anatomical mapping, Multimodal clinical data, Explainable AI]
+  areas: [multiomics-multimodal, medical-ai]
+  related: [2026-politzer-visualization, 2026-ifos-visualization, 2026-apcmbe-polar-plot]
+  figure: null
+
+- id: meniere-genetics
+  visibility: public
+  order: 2
+  featured: true
+  status: ongoing
+  purpose:                        # one line, shown on Home
+    en: Prioritizing candidate genes at Ménière disease risk loci.
+    ko: 메니에르병 위험 유전자좌의 후보 유전자 우선순위를 평가합니다.
+  title:
+    en: Post-GWAS Analysis of Ménière Disease
+    ko: 메니에르병 post-GWAS 분석
+  summary:
+    en: Prioritizing candidate genes at Ménière disease risk loci by combining transcriptome-wide association with colocalization and fine-mapping.
+    ko: 전사체 연관분석과 colocalization, fine-mapping을 결합하여 메니에르병 위험 유전자좌의 후보 유전자 우선순위를 평가합니다.
+  keywords: [TWAS, Colocalization, Fine-mapping]
+  methodsShort: ["TWAS (S-PrediXcan, S-MultiXcan)", Bayesian colocalization, Fine-mapping (FOCUS), GTEx]
+  areas: [statistical-genetics]
+  related: [2026-korl-fall-eya4]
+  figure: null
+
+- id: vestibular-test-evaluation
+  visibility: public
+  order: 3
+  featured: true
+  status: ongoing
+  purpose:                        # one line, shown on Home
+    en: Assessing agreement between standard vestibular function tests.
+    ko: 표준 전정기능검사 간의 일치도를 평가합니다.
+  title:
+    en: Evaluating Vestibular Function Tests
+    ko: 전정기능검사의 임상적 평가
+  summary:
+    en: Examining how standard vestibular tests agree with one another, including caloric canal paresis thresholds against vHIT and instrumented mCTSIB against posturography.
+    ko: 온도안진검사와 vHIT, instrumented mCTSIB와 posturography 등 표준 전정기능검사 간의 일치도를 평가합니다.
+  keywords: [vHIT, Caloric test, Posturography]
+  methodsShort: [Retrospective clinical data, Diagnostic agreement, Threshold analysis, Correlation analysis]
+  areas: [computational-phenotyping]
+  related: [lee2026caloric, 2026-kosombe-spring-mctsib, 2026-icorl-mctsib-gatekeeper]
+  figure: null

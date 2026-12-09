@@ -31,7 +31,7 @@ const sections = [
   <header class="page-head"><h1>{t.title}</h1></header>
   {sections.filter((s) => s.items.length || s.key === 'education').map((s) => (
     <section class="section">
-      <div class="section-title"><h2>{t[s.key]}</h2></div>
+      <h2 class="section-h">{t[s.key]}</h2>
       {s.items.length ? <Timeline items={s.items} lang={lang} /> : <EmptyState text={ui[lang].awards.empty} />}
     </section>
   ))}

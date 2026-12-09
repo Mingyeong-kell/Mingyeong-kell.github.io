@@ -1,20 +1,19 @@
-- id: new-project               # becomes the URL: /research/new-project/
+# Copy into src/data/research.yaml.
+# Home "Featured Research" shows: title · keywords (featured: true, max 3)
+# Research page shows:            [figure only if approved] · title · one-sentence summary · methods · link
+# Do NOT include unpublished results, patient data or manuscript content under review.
+- id: new-project                 # URL: /research/new-project/
   visibility: public
-  order: 6                      # position on the Research page
-  status: planned               # ongoing | planned | completed
-  since: 2027-03
-  title: { en: "English title", ko: "한글 제목" }
-  summary: { en: "One sentence.", ko: "한 문장 요약." }
-  overview: { en: "Paragraph.", ko: "문단." }
-  objective: { en: "Objective.", ko: "연구 목적." }
-  methods: [Method A, Method B]
-  pipeline: [Step 1, Step 2, Step 3, Step 4]   # drawn as the schematic when no figure is set
-  keywords: [keyword one, keyword two]
-  areas: [medical-ai]
-  figure: null                  # or { src: /images/research/new-project.png, alt: {en: "...", ko: "..."}, caption: {en: "...", ko: "..."} }
+  order: 4
+  featured: false                 # true = show on Home (first 3 by order)
+  status: ongoing
+  title: { en: "Short English title", ko: "짧은 한글 제목" }
+  summary:                        # 1–2 sentences (Research page)
+    en: "What the project does."
+    ko: "한두 문장 요약."
+  keywords: [Keyword A, Keyword B, Keyword C]      # 2–3, shown on Home
+  methodsShort: [Method A, Method B, Method C]     # 3–5, shown on Research page; quote items containing commas
+  areas: [statistical-genetics]                 # interests.yaml ids; the first is the label
+  related: [conference-or-publication-id]          # listed on the project page
+  figure: null                    # approved published figure only: { src: /images/research/x.png, alt: { en: "...", ko: "..." } }
   github: ""
-  details:
-    en: |
-      **Approach.** Markdown allowed.
-    ko: |
-      **접근법.** 마크다운 사용 가능.

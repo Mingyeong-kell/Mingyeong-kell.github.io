@@ -25,19 +25,23 @@ const years = [...new Set(listed.map((p) => p.year))].sort((a, b) => b - a);
 const showFilters = listed.length >= site.publications.showFiltersFrom;
 const areas = [...new Set(listed.flatMap((p) => p.areas))];
 const types = (['journal', 'conference', 'preprint', 'other'] as const).filter((ty) => listed.some((p) => p.type === ty));
+// Marker legend shows only the symbols that actually appear in author lists.
+const hasEqual = all.some((p) => p.authors.some((a) => /\*$/.test(a.trim())));
+const hasCorr = all.some((p) => p.authors.some((a) => /†$/.test(a.trim())));
 const ld = listed.filter((p) => !p.isDraft).map(articleLd);
 ---
 <Base lang={lang} active="publications" title={t.title} description={t.intro} wide jsonLd={ld}>
   <header class="page-head pubs-head">
     <h1>{t.title}</h1>
     <p class="lede">{t.intro}</p>
-    <p class="pub-legend">
-      <span><strong class="me">{lang === 'ko' && profile.name.ko ? profile.name.ko : profile.name.en}</strong> {t.legendMe}</span>
-      <span><b>*</b> {t.equal}</span>
-      <span><b>†</b> {t.corresponding}</span>
-    </p>
+    {(hasEqual || hasCorr) && (
+      <p class="legend">
+        {hasEqual && <span>* {t.equal}</span>}
+        {hasCorr && <span>† {t.corresponding}</span>}
+      </p>
+    )}
     {profile.links.googleScholar && (
-      <p class="scholar-link"><a href={profile.links.googleScholar} target="_blank" rel="noopener"><Icon name="scholar" size={14} /> {t.scholar}</a></p>
+      <p class="legend"><a href={profile.links.googleScholar} target="_blank" rel="noopener"><Icon name="scholar" size={14} /> {t.scholar}</a></p>
     )}
   </header>
 

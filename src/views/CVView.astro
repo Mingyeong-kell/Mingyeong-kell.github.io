@@ -25,7 +25,7 @@ const venueTail = (x: (typeof pubs)[number]) =>
 const confs = getConferences();
 const confGroups = (['oral', 'poster', 'invited'] as const).map((f) => ({ key: f, items: confs.filter((c) => c.format === f) })).filter((g) => g.items.length);
 const skills = getSkills();
-const interests = getInterests().layers.flatMap((l) => l.items);
+const interests = getInterests().areas;
 const updated = new Date().toISOString().slice(0, 10);
 const L = p.links;
 ---
@@ -72,6 +72,7 @@ const L = p.links;
     <section class="cv-section">
       <h2>{t.interests}</h2>
       <p>{interests.map((i) => tr(i.name, lang)).join(' · ')}</p>
+      {getInterests().applications.length > 0 && <p class="muted">{ui[lang].research.applications}: {getInterests().applications.map((x) => tr(x, lang)).join(' · ')}</p>}
     </section>
 
     {exp.length > 0 && (
@@ -112,7 +113,7 @@ const L = p.links;
         {confGroups.map((g) => (
           <>
             <h3 class="cv-sub">{ui[lang].conf[g.key]}</h3>
-            <ConfList items={g.items} lang={lang} headingLevel="h4" />
+            <ConfList items={g.items} lang={lang} showType={false} fullVenue headingLevel="h3" />
           </>
         ))}
       </section>

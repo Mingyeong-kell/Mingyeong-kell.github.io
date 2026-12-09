@@ -23,7 +23,8 @@ Conference presentations are grouped Oral → Poster, then by year and month. Ot
 ```
 /                     Home: profile sidebar, statement, About, Research Interests map,
                       Current Research, Recent News, Selected Publications
-/research/            Research statement and interest map; projects appear here once added
+/about/               Biography, interests, education
+/research/            Visual project grid: visual · area · title · summary · methods
 /research/<id>/       (per project) overview, objective, methods, keywords, status, details,
                       related publications (auto-linked), repository
 /conferences/         Oral / Poster / Invited, each by year then month
@@ -35,26 +36,26 @@ Conference presentations are grouped Oral → Poster, then by year and month. Ot
 /ko/...               Korean versions of every page
 ```
 
-Research interests are shown as a three-step map — **Data → Methods → Goals** — so a visitor sees how
-statistical genetics, phenotyping and multi-omics feed into AI methods and ultimately precision medicine.
+Research interests are four areas with a keyword line each (interests.yaml).
 
-## 3. Design system
+## 3. Design system (Dec 2026 — minimal, typography-first)
+
+Principle: remove rather than add. No icon tiles, placeholder images, cards, shadows or
+background panels; hierarchy comes from type size, weight, colour and spacing.
 
 | Token | Light | Dark | Use |
 |---|---|---|---|
-| `--bg` | `#fbfbf9` off-white | `#0f141b` | page |
-| `--heading` | `#14284b` deep navy | `#e9eef5` | headings, own name |
-| `--text` | `#2b3038` dark gray | `#d5dbe3` | body |
-| `--muted` | `#5d6675` slate | `#9aa5b4` | secondary text |
-| `--accent` | `#2c6e85` muted teal | `#7db6ca` | links, eyebrow labels, status |
-| `--border` | `#e2e5e9` | `#253040` | rules |
+| `--bg` | `#fbfbf9` | `#0f141b` | page |
+| `--heading` | `#14284b` navy | `#e9eef5` | titles, own name |
+| `--text` | `#2b3038` | `#d5dbe3` | body |
+| `--muted` | `#5d6675` slate | `#9aa5b4` | authors' venue, meta |
+| `--accent` | `#2c6e85` teal | `#7db6ca` | links, date/type line |
 
-- **Type**: Source Serif 4 (headings, paper titles) + Inter (body, UI); Korean falls back to Apple SD Gothic Neo / Noto Sans KR / Malgun Gothic. Fonts are self-hosted (no Google Fonts request).
-- **Layout**: 1160 px container, 248 px sidebar, ~46 rem reading measure. Below 900 px the sidebar collapses (shown compactly on Home only); below 640 px all grids stack.
-- **Components**: rules and whitespace instead of cards; pill "chips" for actions; small uppercase badges for type/status; dashed boxes for empty states; red dashed outline for private drafts (preview only).
-- **Motion**: cross-document view transitions (160 ms fade, zero JavaScript), disabled with `prefers-reduced-motion`.
-- **Accessibility**: skip link, landmark roles, visible focus rings, keyboard-operable menus (Esc closes), `aria-pressed`/`aria-expanded` on toggles, colour contrast ≥ 4.5:1 for body text in both themes.
-- **Brand**: `MK` monogram favicon; 1200×630 Open Graph image generated from profile data.
+- **Layout**: one single-column container (960px) for header, every page and footer; no profile sidebar on sub-pages; running text limited to 720px.
+- **Type**: Inter, body 16px / 1.5 (Korean 1.6).
+- **Home**: profile hero (photo, name, degree & affiliation, headline, one sentence, research interests as one text line, Email · GitHub · ORCID · CV) → Featured Research (title + keywords, thin rules) → Selected Publications → Recent Highlights (3).
+- **Research**: plain list with thin rules — title, one-sentence summary, methods, details link; a figure only when an approved one exists.
+- **Publications & Conferences** share one rhythm: year heading 18px; entries separated by thin rules (24–26px apart); small date/type line above the title (conferences); title 16px/500–600/1.5; authors and venue 14px/1.62 with 6px between lines; own name bold, no underline; conference names not italic. Conferences keep an All / Oral / Poster filter.
 
 ## 4. Technology choice
 

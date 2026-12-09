@@ -1,53 +1,28 @@
 # =====================================================================
-# Research interests, arranged to show how they connect:
-#   data I work with  ->  methods I use  ->  the goal they serve
-# The `id` of each interest is what publications, presentations and
-# research projects refer to in their `areas:` field (used by filters).
+# Research interests (Research page, About page and CV)
+#   areas        : methodological interests — title + keywords
+#   applications : where the methods are applied (not methods themselves)
+# The `id` of an area is what publications and projects use in `areas:`.
 # =====================================================================
 
 statement:
-  en: Integrating clinical, genomic, and multimodal data to advance precision medicine.
-  ko: 임상·유전체·다중모달 데이터를 통합하여 정밀의료를 발전시킵니다.
+  en: Integrating genomic, molecular, and clinical data for precision medicine.
+  ko: 유전체·분자·임상 데이터를 통합하여 정밀의료에 기여합니다.
 
-layers:
-  - id: data
-    label: { en: Data, ko: 데이터 }
-    caption: { en: What I analyze, ko: 무엇을 분석하는가 }
-    items:
-      - id: statistical-genetics
-        name: { en: Statistical Genetics, ko: 통계유전학 }
-        note: { en: "GWAS, TWAS, colocalization and fine-mapping", ko: "GWAS·TWAS·colocalization·fine-mapping" }
-      - id: bioinformatics
-        name: { en: Bioinformatics, ko: 바이오인포매틱스 }
-        note: { en: "Transcriptomic and proteomic analysis pipelines", ko: "전사체·단백질체 분석 파이프라인" }
-      - id: multi-omics
-        name: { en: Multi-omics Data Integration, ko: 멀티오믹스 데이터 통합 }
-        note: { en: "Linking genomic, proteomic and clinical layers", ko: "유전체·단백질체·임상 정보의 연결" }
-      - id: computational-phenotyping
-        name: { en: Computational Phenotyping, ko: 계산적 표현형 분석 }
-        note: { en: "Defining patient phenotypes from clinical records and tests", ko: "임상 기록과 검사로부터 환자 표현형 정의" }
+areas:
+  - id: statistical-genetics
+    name: { en: "Statistical Genetics", ko: "통계유전학" }
+    keywords: { en: "GWAS · TWAS · Colocalization · Fine-mapping", ko: "GWAS · TWAS · Colocalization · Fine-mapping" }
+  - id: medical-ai
+    name: { en: "Medical AI", ko: "의료 AI" }
+    keywords: { en: "Machine Learning · Explainable AI", ko: "머신러닝 · 설명 가능한 AI" }
+  - id: computational-phenotyping
+    name: { en: "Computational Phenotyping", ko: "계산적 표현형 분석" }
+    keywords: { en: "EHR · Clinical Data · Patient Stratification", ko: "EHR · 임상 데이터 · 환자 층화" }
+  - id: multiomics-multimodal
+    name: { en: "Multi-omics & Multimodal Analysis", ko: "멀티오믹스 & 멀티모달 분석" }
+    keywords: { en: "Genomics · Proteomics · Data Integration", ko: "유전체학 · 단백질체학 · 데이터 통합" }
 
-  - id: methods
-    label: { en: Methods, ko: 방법론 }
-    caption: { en: How I analyze it, ko: 어떻게 분석하는가 }
-    items:
-      - id: biomedical-data-science
-        name: { en: Biomedical Data Science, ko: 바이오메디컬 데이터 사이언스 }
-        note: { en: "Statistical modeling of clinical and biological data", ko: "임상·생물학 데이터의 통계적 모델링" }
-      - id: medical-ai
-        name: { en: Medical Artificial Intelligence, ko: 의료 인공지능 }
-        note: { en: "Machine learning with clinical interpretability", ko: "임상적 해석 가능성을 갖춘 머신러닝" }
-      - id: multimodal-ml
-        name: { en: Multimodal Machine Learning, ko: 멀티모달 머신러닝 }
-        note: { en: "Learning jointly from heterogeneous data types", ko: "이질적인 데이터 유형의 통합 학습" }
-
-  - id: goals
-    label: { en: Goals, ko: 목표 }
-    caption: { en: Why it matters, ko: 왜 중요한가 }
-    items:
-      - id: precision-medicine
-        name: { en: Precision Medicine, ko: 정밀의료 }
-        note: { en: "Disease characterization at the level of the individual patient", ko: "개별 환자 수준의 질환 특성 규명" }
-      - id: digital-healthcare
-        name: { en: Digital Healthcare, ko: 디지털 헬스케어 }
-        note: { en: "Data-driven tools that fit into clinical practice", ko: "임상 현장에 적용 가능한 데이터 기반 도구" }
+applications:
+  - { en: "Precision Medicine", ko: "정밀의료" }
+  - { en: "Audiovestibular Disorders", ko: "청각·전정 질환" }

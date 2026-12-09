@@ -30,7 +30,7 @@ showUnderReview: false
 
 # Number of items shown on the Home page.
 home:
-  newsCount: 5
+  newsCount: 3
   # Maximum number of papers in "Selected Publications" on Home.
   # Only papers you mark with `selected: true` are shown there.
   selectedPublicationsCount: 4

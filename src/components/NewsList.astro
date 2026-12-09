@@ -1,22 +1,39 @@
 ---
+/**
+ * News list.
+ *   default : 2026.11   full sentence (`text`)          — News page
+ *   compact : Nov 2026 — short line (`short`, else text) — Home highlights
+ */
 import DraftNote from './DraftNote.astro';
-import { tr, type Lang } from '../i18n/ui';
+import { formatDate, tr, type Lang } from '../i18n/ui';
 import { mdInline } from '../lib/format';
 import type { News } from '../lib/data';
-interface Props { items: News[]; lang: Lang }
-const { items, lang } = Astro.props;
-// "2026-12" -> "2026.12", "2026-10-23" -> "2026.10.23"
+interface Props { items: News[]; lang: Lang; compact?: boolean }
+const { items, lang, compact = false } = Astro.props;
 const dot = (d: string) => d.replace(/-/g, '.');
 ---
-<ul class="news-list">
-  {items.map((n) => (
-    <li class:list={{ 'is-draft': n.isDraft }}>
-      <time datetime={n.date}>{dot(n.date)}</time>
-      <div>
-        <span set:html={mdInline(tr(n.text, lang))} />
-        {n.link && <> <a href={n.link} aria-label={lang === 'ko' ? '자세히' : 'Details'}>→</a></>}
+{compact ? (
+  <ul class="highlights">
+    {items.map((n) => (
+      <li class:list={{ 'is-draft': n.isDraft }}>
+        <time datetime={n.date}>{formatDate(n.date.slice(0, 7), lang)}</time>
+        <span class="dash" aria-hidden="true">—</span>
+        <span set:html={mdInline(tr(n.short ?? n.text, lang))} />
         <DraftNote lang={lang} show={n.isDraft} />
-      </div>
-    </li>
-  ))}
-</ul>
+      </li>
+    ))}
+  </ul>
+) : (
+  <ul class="news-list">
+    {items.map((n) => (
+      <li class:list={{ 'is-draft': n.isDraft }}>
+        <time datetime={n.date}>{dot(n.date)}</time>
+        <div>
+          <span set:html={mdInline(tr(n.text, lang))} />
+          {n.link && <> <a href={n.link} aria-label={lang === 'ko' ? '자세히' : 'Details'}>→</a></>}
+          <DraftNote lang={lang} show={n.isDraft} />
+        </div>
+      </li>
+    ))}
+  </ul>
+)}

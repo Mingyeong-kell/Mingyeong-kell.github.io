@@ -21,3 +21,24 @@
     ko: 공태훈 교수
   highlights: []
   logo: ""
+
+- id: onair-lab-undergrad
+  visibility: public
+  category: research
+  role:
+    en: Undergraduate Research Intern
+    ko: 학부연구생
+  organization:
+    en: ONAIR Lab, Yonsei University
+    ko: 연세대학교 ONAIR Lab
+  url: https://onair.yonsei.ac.kr/
+  location:
+    en: Wonju, Republic of Korea
+    ko: 대한민국 원주
+  start: 2025-03
+  end: 2026-02
+  supervisor:
+    en: Prof. Tae Hoon Kong
+    ko: 공태훈 교수
+  highlights: []
+  logo: ""

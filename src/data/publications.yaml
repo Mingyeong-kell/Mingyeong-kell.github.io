@@ -25,5 +25,5 @@
     ko: "급성 어지럼 환자에서 vHIT로 정의한 급성 일측성 전정기능저하를 기준으로 온도안진검사 반고리관 마비 기준값을 비교한 후향적 연구입니다."
   doi: 10.3389/fneur.2026.1893212
   pdf: https://www.frontiersin.org/journals/neurology/articles/10.3389/fneur.2026.1893212/pdf
-  areas: [biomedical-data-science]
+  areas: [computational-phenotyping]
   selected: true

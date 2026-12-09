@@ -20,6 +20,11 @@ position:
   en: Master's Student
   ko: 석사과정
 
+# Programme name shown on the Home hero (the full department name is used in the CV / About).
+program:
+  en: Bio-AI Convergence
+  ko: 바이오AI융합학과
+
 department:
   en: Department of Bio-AI Convergence
   ko: 바이오AI융합학과
@@ -59,15 +64,24 @@ links:
 # While empty, no download button is shown (the web CV page is always available).
 cvPdf: ""
 
+# Home hero: one headline + one sentence (25–40 words in total is ideal).
+headline:
+  en: Biomedical Data Science & Medical AI
+  ko: 바이오메디컬 데이터 사이언스 & 의료 AI
+intro:
+  en: Integrating genomic, molecular, and clinical data for precision medicine.
+  ko: 유전체·분자·임상 데이터를 통합하여 정밀의료에 기여합니다.
+
+# About page (longer biography).
 about:
   en: |
-    I am a master's student in the Department of Bio-AI Convergence at Yonsei University Wonju College of Medicine, Republic of Korea, working in the ONAIR Lab. My research integrates clinical, genomic, proteomic, and other multimodal data to better characterize human disease and to build data-driven approaches to precision medicine.
+    I am a master's student in the Department of Bio-AI Convergence at Yonsei University Wonju College of Medicine, working in the ONAIR Lab with Prof. Tae Hoon Kong. I joined the lab as an undergraduate research intern in 2025 after studying data science, with a minor in healthcare convergence.
 
-    I work at the intersection of statistical genetics, bioinformatics, and medical artificial intelligence, with a current focus on otologic and audiovestibular disorders. I am particularly interested in methods that connect computational findings to clinical questions—moving from genetic association signals to candidate genes, from routine clinical measurements to interpretable patient phenotypes, and from heterogeneous data to models that clinicians can trust.
+    My research combines statistical genetics, bioinformatics, and machine learning to integrate clinical, genomic, and multimodal data. Current work includes post-GWAS analysis of Ménière disease, explainable visualization of vestibular and auditory test results, and clinical evaluation of vestibular function tests. I am interested in methods that connect computational findings to clinical decisions in precision medicine.
   ko: |
-    연세대학교 원주의과대학 바이오AI융합학과 석사과정생으로 ONAIR Lab에서 연구하고 있습니다. 임상·유전체·단백질체 등 다양한 유형의 데이터를 통합하여 인간 질환을 더 정확하게 이해하고, 데이터 기반 정밀의료 접근법을 개발하는 연구를 하고 있습니다.
+    연세대학교 원주의과대학 바이오AI융합학과 석사과정생으로, ONAIR Lab에서 공태훈 교수님과 연구하고 있습니다. 데이터사이언스를 전공하고 헬스케어융합을 부전공했으며, 2025년 학부연구생으로 연구실에 합류했습니다.
 
-    통계유전학, 바이오인포매틱스, 의료 인공지능의 접점에서 연구하며, 현재는 이과 및 청각·전정 질환에 집중하고 있습니다. 유전적 연관 신호에서 후보 유전자로, 일상적인 임상 측정값에서 해석 가능한 환자 표현형으로, 이질적인 데이터에서 임상의가 신뢰할 수 있는 모델로 이어지는 방법론에 특히 관심이 있습니다.
+    통계유전학, 바이오인포매틱스, 머신러닝을 활용해 임상·유전체·다중모달 데이터를 통합하는 연구를 합니다. 현재 메니에르병 post-GWAS 분석, 전정·청각 검사 결과의 설명 가능한 시각화, 전정기능검사의 임상적 평가를 진행하고 있으며, 계산적 연구 결과를 정밀의료의 임상적 판단과 연결하는 방법에 관심이 있습니다.
 
 # Short "looking for" line shown under About Me. Leave "" to hide.
 openTo:

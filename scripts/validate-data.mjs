@@ -13,7 +13,7 @@ const site = load(join(DATA, 'site.yaml'));
 const profile = load(join(DATA, 'profile.yaml'));
 const interests = load(join(DATA, 'interests.yaml'));
 const research = load(join(DATA, 'research.yaml')) ?? [];
-const areaIds = new Set(interests.layers.flatMap((l) => l.items.map((i) => i.id)));
+const areaIds = new Set(interests.areas.map((a) => a.id));
 const projectIds = new Set(research.map((r) => r.id));
 
 const LISTS = ['research', 'publications', 'conferences', 'news', 'education', 'experience'];
@@ -54,6 +54,10 @@ for (const name of LISTS) {
     }
     if (name === 'publications' && item.status === 'under_review' && !site.showUnderReview) {
       warnings.push(`${where}: status "under_review" — hidden because showUnderReview is false. Consider keeping it in src/data/private/.`);
+    }
+    if (item.presenter) {
+      const clean = (a) => a.replace(/[*†‡#]+$/, '').trim();
+      if (!(item.authors ?? []).map(clean).includes(item.presenter.trim())) errors.push(`${where}: presenter "${item.presenter}" is not in the author list.`);
     }
     for (const p of item.projects ?? []) if (!projectIds.has(p)) errors.push(`${where}: unknown project "${p}" (see research.yaml ids).`);
     for (const a of item.areas ?? []) if (!areaIds.has(a)) errors.push(`${where}: unknown research area "${a}" (see interests.yaml ids).`);
