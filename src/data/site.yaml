@@ -1,0 +1,43 @@
+# =====================================================================
+# Site settings
+# ---------------------------------------------------------------------
+# url  : the public address of the site.
+#        GitHub user site  -> https://<github-username>.github.io
+#        custom domain     -> https://www.your-domain.com
+# base : "/" for a user site or custom domain.
+#        "/<repository-name>/" if the repository is NOT named
+#        <github-username>.github.io (a "project site").
+# =====================================================================
+url: https://mingyeong-kell.github.io # repository: github.com/Mingyeong-kell/Mingyeong-kell.github.io
+base: /
+
+title:
+  en: Mingyeong Kim
+  ko: 김민경
+description:
+  en: Academic website of Mingyeong Kim, a master's student in Bio-AI Convergence at Yonsei University Wonju College of Medicine, working on medical AI, statistical genetics and multimodal clinical data.
+  ko: 연세대학교 원주의과대학 바이오AI융합학과 석사과정 김민경의 연구자 홈페이지입니다. 의료 인공지능, 통계유전학, 다중모달 임상 데이터 연구를 소개합니다.
+
+# Shown at the top of the Research page and in the site footer.
+tagline:
+  en: Integrating clinical, genomic, and multimodal data to advance precision medicine.
+  ko: 임상·유전체·다중모달 데이터를 통합하여 정밀의료를 발전시키는 연구
+
+# Manuscripts under review are hidden everywhere unless this is true.
+# Even when true, an entry also needs `visibility: public` and the
+# co-authors' approval. Keep false unless you have a reason to show them.
+showUnderReview: false
+
+# Number of items shown on the Home page.
+home:
+  newsCount: 5
+  # Maximum number of papers in "Selected Publications" on Home.
+  # Only papers you mark with `selected: true` are shown there.
+  selectedPublicationsCount: 4
+
+publications:
+  # The search / filter bar appears only when the list is long enough to need it.
+  showFiltersFrom: 10
+
+# Optional: Google Search Console verification token (the content="" value only).
+googleSiteVerification: ""

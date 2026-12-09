@@ -1,0 +1,23 @@
+# =====================================================================
+# Experience (timeline). category: research | professional | international
+# =====================================================================
+- id: onair-lab
+  visibility: public
+  category: research
+  role:
+    en: Graduate Researcher
+    ko: 대학원 연구원
+  organization:
+    en: ONAIR Lab, Yonsei University
+    ko: 연세대학교 ONAIR Lab
+  url: https://onair.yonsei.ac.kr/
+  location:
+    en: Wonju, Republic of Korea
+    ko: 대한민국 원주
+  start: 2026-03
+  end: "" # present
+  supervisor:
+    en: Prof. Tae Hoon Kong
+    ko: 공태훈 교수
+  highlights: []
+  logo: ""

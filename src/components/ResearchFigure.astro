@@ -1,0 +1,26 @@
+---
+/**
+ * Representative figure of a research project.
+ * If `figure.src` is set, the image is shown. Otherwise an accessible
+ * workflow schematic is generated from the project's `pipeline` steps —
+ * it illustrates the analysis plan and never shows results.
+ */
+import { asset, tr, ui, type Lang } from '../i18n/ui';
+import type { Research } from '../lib/data';
+interface Props { project: Research; lang: Lang; compact?: boolean }
+const { project, lang, compact = false } = Astro.props;
+const f = project.figure;
+---
+{f?.src ? (
+  <figure class="figure">
+    <img src={asset(f.src)} alt={tr(f.alt, lang) || tr(project.title, lang)} loading="lazy" decoding="async" />
+    {f.caption && <figcaption>{tr(f.caption, lang)}</figcaption>}
+  </figure>
+) : project.pipeline.length > 0 ? (
+  <figure class="figure">
+    <ol class:list={['pipeline', { compact }]} aria-label={ui[lang].research.schematic}>
+      {project.pipeline.map((s) => <li>{s}</li>)}
+    </ol>
+    {!compact && <figcaption>{ui[lang].research.schematic}</figcaption>}
+  </figure>
+) : null}

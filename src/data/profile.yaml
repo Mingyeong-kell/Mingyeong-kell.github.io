@@ -1,0 +1,75 @@
+# =====================================================================
+# Profile — the left sidebar, the Home page, the CV header and Contact.
+# Leave a value as "" to hide it. Nothing empty is ever shown as a link.
+# =====================================================================
+
+name:
+  en: Mingyeong Kim
+  ko: 김민경
+
+# Every spelling of your name that appears in author lists.
+# Any of these is shown in bold + underline in Publications and Presentations.
+authorAliases:
+  - Mingyeong Kim
+  - Min Gyeong Kim
+  - Min-Gyeong Kim
+  - M. Kim
+  - 김민경
+
+position:
+  en: Master's Student
+  ko: 석사과정
+
+department:
+  en: Department of Bio-AI Convergence
+  ko: 바이오AI융합학과
+
+university:
+  en: Yonsei University Wonju College of Medicine
+  ko: 연세대학교 원주의과대학
+
+lab:
+  name: ONAIR Lab
+  url: https://onair.yonsei.ac.kr/
+
+advisor:
+  name:
+    en: Prof. Tae Hoon Kong
+    ko: 공태훈 교수
+  url: ""
+
+location:
+  en: Wonju, Republic of Korea
+  ko: 대한민국 원주
+
+# Profile photo: put the file in public/images/profile/ and write its path here,
+# e.g. /images/profile/mingyeong-kim.jpg  (square, at least 400x400 px).
+# While empty, a neutral monogram is shown.
+photo: /images/profile/mingyeong-kim.jpg
+
+# Contact & profiles. Leave "" to hide.
+links:
+  email: min06086@yonsei.ac.kr
+  googleScholar: "" # e.g. https://scholar.google.com/citations?user=XXXX
+  github: https://github.com/Mingyeong-kell
+  orcid: https://orcid.org/0009-0008-9081-0221
+  linkedin: "" # e.g. https://www.linkedin.com/in/your-id
+
+# CV PDF: put the file in public/files/cv/ and write its path, e.g. /files/cv/Mingyeong_Kim_CV.pdf
+# While empty, no download button is shown (the web CV page is always available).
+cvPdf: ""
+
+about:
+  en: |
+    I am a master's student in the Department of Bio-AI Convergence at Yonsei University Wonju College of Medicine, Republic of Korea, working in the ONAIR Lab. My research integrates clinical, genomic, proteomic, and other multimodal data to better characterize human disease and to build data-driven approaches to precision medicine.
+
+    I work at the intersection of statistical genetics, bioinformatics, and medical artificial intelligence, with a current focus on otologic and audiovestibular disorders. I am particularly interested in methods that connect computational findings to clinical questions—moving from genetic association signals to candidate genes, from routine clinical measurements to interpretable patient phenotypes, and from heterogeneous data to models that clinicians can trust.
+  ko: |
+    연세대학교 원주의과대학 바이오AI융합학과 석사과정생으로 ONAIR Lab에서 연구하고 있습니다. 임상·유전체·단백질체 등 다양한 유형의 데이터를 통합하여 인간 질환을 더 정확하게 이해하고, 데이터 기반 정밀의료 접근법을 개발하는 연구를 하고 있습니다.
+
+    통계유전학, 바이오인포매틱스, 의료 인공지능의 접점에서 연구하며, 현재는 이과 및 청각·전정 질환에 집중하고 있습니다. 유전적 연관 신호에서 후보 유전자로, 일상적인 임상 측정값에서 해석 가능한 환자 표현형으로, 이질적인 데이터에서 임상의가 신뢰할 수 있는 모델로 이어지는 방법론에 특히 관심이 있습니다.
+
+# Short "looking for" line shown under About Me. Leave "" to hide.
+openTo:
+  en: I welcome conversations about research collaboration in medical AI, statistical genetics, and multi-omics.
+  ko: 의료 AI, 통계유전학, 멀티오믹스 분야의 공동연구 및 학술 교류 제안을 환영합니다.

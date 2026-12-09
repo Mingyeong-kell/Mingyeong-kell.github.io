@@ -1,0 +1,6 @@
+---
+import { ui, type Lang } from '../i18n/ui';
+interface Props { lang: Lang; show: boolean }
+const { lang, show } = Astro.props;
+---
+{show && <span class="draft-note">● {ui[lang].draft}</span>}

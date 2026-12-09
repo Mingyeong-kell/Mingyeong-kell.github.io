@@ -1,0 +1,139 @@
+---
+/**
+ * Publications — one list, newest year first, in the original author order.
+ * No split by authorship role and no statistics. Manuscripts under review are
+ * hidden unless enabled in site.yaml, and then shown separately at the end.
+ */
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import PubItem from '../components/PubItem.astro';
+import PubScripts from '../components/PubScripts.astro';
+import EmptyState from '../components/EmptyState.astro';
+import { tr, ui, type Lang } from '../i18n/ui';
+import { getProfile, getPublications, getSite, interestName } from '../lib/data';
+import { articleLd } from '../lib/jsonld';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang].pubs;
+const all = getPublications();
+const profile = getProfile();
+const site = getSite();
+
+const listed = all.filter((p) => p.status !== 'under_review');
+const underReview = all.filter((p) => p.status === 'under_review');
+const years = [...new Set(listed.map((p) => p.year))].sort((a, b) => b - a);
+const showFilters = listed.length >= site.publications.showFiltersFrom;
+const areas = [...new Set(listed.flatMap((p) => p.areas))];
+const types = (['journal', 'conference', 'preprint', 'other'] as const).filter((ty) => listed.some((p) => p.type === ty));
+const ld = listed.filter((p) => !p.isDraft).map(articleLd);
+---
+<Base lang={lang} active="publications" title={t.title} description={t.intro} wide jsonLd={ld}>
+  <header class="page-head pubs-head">
+    <h1>{t.title}</h1>
+    <p class="lede">{t.intro}</p>
+    <p class="pub-legend">
+      <span><strong class="me">{lang === 'ko' && profile.name.ko ? profile.name.ko : profile.name.en}</strong> {t.legendMe}</span>
+      <span><b>*</b> {t.equal}</span>
+      <span><b>†</b> {t.corresponding}</span>
+    </p>
+    {profile.links.googleScholar && (
+      <p class="scholar-link"><a href={profile.links.googleScholar} target="_blank" rel="noopener"><Icon name="scholar" size={14} /> {t.scholar}</a></p>
+    )}
+  </header>
+
+  {all.length === 0 ? (
+    <EmptyState text={t.empty} />
+  ) : (
+    <>
+      {showFilters && (
+        <form class="filters no-print" id="pub-filters" role="search" onsubmit="return false">
+          <label class="search">{t.search}
+            <input type="search" name="q" autocomplete="off" />
+          </label>
+          <label>{t.year}
+            <select name="year"><option value="">{t.all}</option>{years.map((y) => <option value={y}>{y}</option>)}</select>
+          </label>
+          <label>{t.area}
+            <select name="area"><option value="">{t.all}</option>{areas.map((a) => <option value={a}>{tr(interestName(a), lang)}</option>)}</select>
+          </label>
+          <label>{t.type}
+            <select name="type"><option value="">{t.all}</option>{types.map((ty) => <option value={ty}>{t.typeShort[ty]}</option>)}</select>
+          </label>
+          <label>{t.sort}
+            <select name="sort"><option value="desc">{t.newest}</option><option value="asc">{t.oldest}</option></select>
+          </label>
+          <button type="button" id="pub-reset" class="reset">{t.reset}</button>
+        </form>
+      )}
+
+      <div id="pub-years">
+        {years.map((y) => (
+          <section class="pub-year" data-year={y} aria-labelledby={`y${y}`}>
+            <h2 class="year" id={`y${y}`}>{y}</h2>
+            <ol class="pub-list">
+              {listed.filter((p) => p.year === y).map((p) => <PubItem pub={p} lang={lang} />)}
+            </ol>
+          </section>
+        ))}
+      </div>
+      <p class="empty" id="pub-nomatch" hidden>{t.noMatch}</p>
+
+      {underReview.length > 0 && (
+        <section class="pub-year under-review" aria-labelledby="under-review">
+          <h2 class="year" id="under-review">{t.types.under_review}</h2>
+          <ol class="pub-list">{underReview.map((p) => <PubItem pub={p} lang={lang} />)}</ol>
+        </section>
+      )}
+    </>
+  )}
+  <PubScripts />
+</Base>
+
+<script>
+  const form = document.getElementById('pub-filters') as HTMLFormElement | null;
+  if (form) {
+    const wrap = document.getElementById('pub-years')!;
+    const noMatch = document.getElementById('pub-nomatch')!;
+    const apply = () => {
+      const f = new FormData(form);
+      const q = String(f.get('q') ?? '').trim().toLowerCase();
+      const year = String(f.get('year') ?? '');
+      const area = String(f.get('area') ?? '');
+      const type = String(f.get('type') ?? '');
+      const asc = f.get('sort') === 'asc';
+      const sections = [...wrap.querySelectorAll<HTMLElement>('.pub-year')];
+      sections.sort((a, b) => (asc ? 1 : -1) * (Number(a.dataset.year) - Number(b.dataset.year)));
+      let shown = 0;
+      for (const s of sections) {
+        const list = s.querySelector('.pub-list')!;
+        const items = [...list.querySelectorAll<HTMLElement>('.pub')];
+        items.sort((a, b) => (asc ? 1 : -1) * (a.dataset.date ?? '').localeCompare(b.dataset.date ?? ''));
+        let n = 0;
+        for (const el of items) {
+          const ok =
+            (!q || (el.dataset.search ?? '').includes(q)) &&
+            (!year || el.dataset.year === year) &&
+            (!area || (el.dataset.areas ?? '').split(' ').includes(area)) &&
+            (!type || el.dataset.type === type);
+          el.hidden = !ok;
+          if (ok) n++;
+          list.append(el);
+        }
+        s.hidden = n === 0;
+        shown += n;
+        wrap.append(s);
+      }
+      noMatch.hidden = shown !== 0;
+      const params = new URLSearchParams();
+      for (const [k, v] of f) if (v && !(k === 'sort' && v === 'desc')) params.set(k, String(v));
+      history.replaceState(null, '', params.size ? `?${params}` : location.pathname);
+    };
+    for (const [k, v] of new URLSearchParams(location.search)) {
+      const el = form.elements.namedItem(k) as HTMLInputElement | HTMLSelectElement | null;
+      if (el) el.value = v;
+    }
+    form.addEventListener('input', apply);
+    document.getElementById('pub-reset')?.addEventListener('click', () => { form.reset(); apply(); });
+    apply();
+  }
+</script>

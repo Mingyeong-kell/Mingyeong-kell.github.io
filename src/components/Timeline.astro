@@ -1,0 +1,23 @@
+---
+import DraftNote from './DraftNote.astro';
+import { asset, formatRange, tr, type Lang } from '../i18n/ui';
+import type { Localized } from '../lib/data';
+export interface TimelineItem {
+  id: string; title: Localized; org: Localized; url?: string; start: string; end: string; expected?: boolean;
+  sub?: string; bullets?: Localized[]; logo?: string; isDraft?: boolean;
+}
+interface Props { items: TimelineItem[]; lang: Lang }
+const { items, lang } = Astro.props;
+---
+<ol class="timeline">
+  {items.map((i) => (
+    <li class:list={{ current: !i.end || i.expected, 'is-draft': i.isDraft }}>
+      {i.logo && <img class="logo" src={asset(i.logo)} alt="" loading="lazy" />}
+      <div class="period">{formatRange(i.start, i.end, lang, i.expected)} <DraftNote lang={lang} show={!!i.isDraft} /></div>
+      <h3>{tr(i.title, lang)}</h3>
+      <p class="org">{i.url ? <a href={i.url} target="_blank" rel="noopener">{tr(i.org, lang)}</a> : tr(i.org, lang)}</p>
+      {i.sub && <p class="sub">{i.sub}</p>}
+      {i.bullets && i.bullets.length > 0 && <ul>{i.bullets.map((b) => <li>{tr(b, lang)}</li>)}</ul>}
+    </li>
+  ))}
+</ol>

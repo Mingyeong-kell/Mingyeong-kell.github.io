@@ -1,0 +1,13 @@
+# =====================================================================
+# Technical skills — listed, never rated (no percentages or stars).
+# `languages` is optional; leave it as [] to hide the section.
+# =====================================================================
+groups:
+  - label: { en: Programming, ko: 프로그래밍 }
+    items: [Python, R, SAS]
+  - label: { en: Statistics & Machine Learning, ko: 통계 및 머신러닝 }
+    items: [Statistical analysis, Machine learning, Deep learning]
+  - label: { en: Biomedical Data, ko: 바이오메디컬 데이터 }
+    items: [Bioinformatics, "Statistical genetics (GWAS, TWAS, colocalization)", Clinical data analysis]
+
+languages: []

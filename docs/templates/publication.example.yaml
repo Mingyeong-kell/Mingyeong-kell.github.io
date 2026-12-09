@@ -1,0 +1,43 @@
+# Copy this block into src/data/publications.yaml (replace the `[]` if the file is empty).
+# Only list work that is published, accepted / in press, or posted as a preprint.
+# All papers go in ONE list, whatever your authorship role — the site sorts them by year.
+- id: kim2027example             # unique, lowercase, no spaces
+  visibility: public
+  type: journal                   # journal | conference | preprint | other
+  status: published               # published | in_press | accepted | preprint   (under_review → src/data/private/)
+  year: 2027
+  date: 2027-03                   # optional; orders papers within the same year (YYYY-MM or YYYY-MM-DD)
+  title: "Exact title of the paper"
+
+  # Copy the author list EXACTLY as printed in the paper, in the same order.
+  #   *  = equal contribution / co-first author   — only if the paper itself says so
+  #   †  = corresponding author                   — only if the paper itself says so
+  # Your name is bold + underlined automatically (see authorAliases in profile.yaml).
+  authors: [Mingyeong Kim*, Co Author*, Tae-Hoon Kong†]
+
+  venue: "Official Journal Name"  # official name, not abbreviated or translated
+  volume: "12"                    # optional
+  issue: "3"                      # optional
+  pages: "101-110"                # optional (or article number, e.g. "e0312345")
+
+  summary:                        # optional, one or two sentences in your own words
+    en: "One-sentence summary of what the paper shows."
+    ko: "논문의 핵심 내용을 한 문장으로."
+  abstract: ""                    # optional; shown behind an "Abstract" button
+
+  figure:                         # optional representative figure (your own, publisher's reuse terms permitting)
+    src: /images/publications/kim2027example.png
+    alt: { en: "Study overview", ko: "연구 개요" }
+
+  doi: 10.1234/abcd.5678          # just the DOI; the link is built automatically
+  pdf: ""                         # /files/papers/kim2027.pdf (only if allowed) or an external URL
+  code: ""                        # https://github.com/... (only if public)
+  url: ""                         # publisher page if there is no DOI
+  projectPage: ""                 # optional extra link
+
+  projects: [meniere-genetics]    # research.yaml ids → listed on those project pages
+  areas: [statistical-genetics]   # interests.yaml ids → used by the research-area filter
+  selected: false                 # true = show in "Selected Publications" on Home (you choose)
+  award: ""                       # e.g. "Best Paper Award"
+  # bibtex: |                     # optional; paste the publisher's BibTeX. Otherwise it is generated.
+  #   @article{...}

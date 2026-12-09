@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import Timeline, { type TimelineItem } from '../components/Timeline.astro';
+import EmptyState from '../components/EmptyState.astro';
+import { tr, ui, type Lang } from '../i18n/ui';
+import { getEducation, getExperience } from '../lib/data';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang].exp;
+
+const edu: TimelineItem[] = getEducation().map((e) => ({
+  id: e.id, title: e.degree, org: e.institution, start: e.start, end: e.end, expected: e.expected,
+  sub: [e.location && tr(e.location, lang), e.advisor && `${ui[lang].advisor}: ${tr(e.advisor, lang)}`].filter(Boolean).join(' · '),
+  bullets: e.details, logo: e.logo, isDraft: e.isDraft,
+}));
+const exp = getExperience();
+const toItems = (cat: string): TimelineItem[] =>
+  exp.filter((x) => x.category === cat).map((x) => ({
+    id: x.id, title: x.role, org: x.organization, url: x.url, start: x.start, end: x.end,
+    sub: [x.location && tr(x.location, lang), x.supervisor && `${t.supervisor}: ${tr(x.supervisor, lang)}`].filter(Boolean).join(' · '),
+    bullets: x.highlights, logo: x.logo, isDraft: x.isDraft,
+  }));
+const sections = [
+  { key: 'education', items: edu },
+  { key: 'research', items: toItems('research') },
+  { key: 'professional', items: toItems('professional') },
+  { key: 'international', items: toItems('international') },
+] as const;
+---
+<Base lang={lang} active="experience" title={t.title} description={t.intro}>
+  <header class="page-head"><h1>{t.title}</h1></header>
+  {sections.filter((s) => s.items.length || s.key === 'education').map((s) => (
+    <section class="section">
+      <div class="section-title"><h2>{t[s.key]}</h2></div>
+      {s.items.length ? <Timeline items={s.items} lang={lang} /> : <EmptyState text={ui[lang].awards.empty} />}
+    </section>
+  ))}
+</Base>

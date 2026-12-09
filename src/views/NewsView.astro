@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import NewsList from '../components/NewsList.astro';
+import EmptyState from '../components/EmptyState.astro';
+import { ui, type Lang } from '../i18n/ui';
+import { getNews } from '../lib/data';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang].news;
+const news = getNews();
+const years = [...new Set(news.map((n) => n.date.slice(0, 4)))];
+---
+<Base lang={lang} active="news" title={t.title} description={t.intro}>
+  <header class="page-head"><h1>{t.title}</h1><p class="lede">{t.intro}</p></header>
+  {news.length === 0 ? <EmptyState text={t.empty} /> : years.map((y) => (
+    <section class="section">
+      <div class="section-title"><h2>{y}</h2></div>
+      <NewsList items={news.filter((n) => n.date.startsWith(y))} lang={lang} />
+    </section>
+  ))}
+</Base>

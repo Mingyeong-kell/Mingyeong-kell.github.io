@@ -1,0 +1,49 @@
+---
+/**
+ * Conference presentations of one type, grouped by year, each row:
+ *   Oct   Title
+ *         Authors
+ *         Conference name, City, Country
+ */
+import DraftNote from './DraftNote.astro';
+import { asset, ui, type Lang } from '../i18n/ui';
+import { authorsHtml } from '../lib/format';
+import type { Conference } from '../lib/data';
+interface Props { items: Conference[]; lang: Lang; headingLevel?: 'h3' | 'h4' }
+const { items, lang, headingLevel = 'h3' } = Astro.props;
+const t = ui[lang].conf;
+const years = [...new Set(items.map((i) => i.date.slice(0, 4)))].sort().reverse();
+const month = (d: string) => {
+  const m = Number(d.split('-')[1]);
+  return m ? t.months[m - 1] : '';
+};
+const H = headingLevel;
+const ext = { target: '_blank', rel: 'noopener' };
+---
+{years.map((y) => (
+  <div class="conf-year">
+    <H class="conf-y">{y}</H>
+    <ol class="conf-list">
+      {items.filter((i) => i.date.startsWith(y)).map((c) => (
+        <li class:list={['conf', { 'is-draft': c.isDraft }]}>
+          <span class="conf-m">{month(c.date)}</span>
+          <div>
+            <p class="conf-title">{c.title}</p>
+            {c.authors.length > 0 && <p class="conf-authors" set:html={authorsHtml(c.authors)} />}
+            <p class="conf-venue">
+              {c.eventUrl ? <a href={c.eventUrl} {...ext}><em>{c.event}</em></a> : <em>{c.event}</em>}{c.location && <>, {c.location}</>}
+              {c.award && <span class="award"> · {c.award}</span>}
+              <DraftNote lang={lang} show={c.isDraft} />
+            </p>
+            {(c.poster || c.slides) && (
+              <div class="pub-links">
+                {c.poster && <a href={asset(c.poster)} {...ext}>{t.poster_file}</a>}
+                {c.slides && <a href={asset(c.slides)} {...ext}>{t.slides}</a>}
+              </div>
+            )}
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+))}

@@ -1,0 +1,58 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import ResearchFigure from '../components/ResearchFigure.astro';
+import PubItem from '../components/PubItem.astro';
+import PubScripts from '../components/PubScripts.astro';
+import DraftNote from '../components/DraftNote.astro';
+import { href, tr, ui, formatDate, type Lang } from '../i18n/ui';
+import { getPublications, getResearch, interestName, type Research } from '../lib/data';
+import { md } from '../lib/format';
+interface Props { lang: Lang; project: Research }
+const { lang, project: r } = Astro.props;
+const t = ui[lang].research;
+const index = getResearch().findIndex((x) => x.id === r.id) + 1;
+const pubs = getPublications().filter((p) => p.projects.includes(r.id));
+---
+<Base lang={lang} active="research" title={tr(r.title, lang)} description={tr(r.summary, lang)} ogType="article">
+  <a class="back-link" href={href(lang, 'research/')}><Icon name="arrowLeft" size={14} />{t.back}</a>
+  <header class="page-head">
+    <p class="eyebrow">Research {String(index).padStart(2, '0')} <DraftNote lang={lang} show={r.isDraft} /></p>
+    <h1>{tr(r.title, lang)}</h1>
+    <p class="lede">{tr(r.summary, lang)}</p>
+    <div class="research-meta">
+      <span class:list={['status-dot', r.status]}>{t.statusLabel[r.status]}</span>
+      {r.since && <><span class="sep">|</span><span>{t.since} {formatDate(r.since, lang)}</span></>}
+    </div>
+  </header>
+
+  <ResearchFigure project={r} lang={lang} />
+
+  <section class="section">
+    <h2>{t.overview}</h2>
+    <p>{tr(r.overview, lang)}</p>
+    <dl class="dl">
+      <dt>{t.objective}</dt><dd>{tr(r.objective, lang)}</dd>
+      <dt>{t.methods}</dt><dd>{r.methods.map((m) => <span class="tag">{m}</span>)}</dd>
+      <dt>{t.keywords}</dt><dd>{r.keywords.join(', ')}</dd>
+      <dt>{ui[lang].pubs.area}</dt><dd>{r.areas.map((a) => tr(interestName(a), lang)).join(' · ')}</dd>
+      <dt>{t.status}</dt><dd>{t.statusLabel[r.status]}</dd>
+      {r.github && <><dt>{t.repo}</dt><dd><a href={r.github} target="_blank" rel="noopener"><Icon name="github" size={14} /> {r.github.replace(/^https?:\/\//, '')}</a></dd></>}
+    </dl>
+  </section>
+
+  {r.details && tr(r.details, lang) && (
+    <section class="section">
+      <h2>{t.details}</h2>
+      <div class="prose" set:html={md(tr(r.details, lang))} />
+    </section>
+  )}
+
+  <section class="section">
+    <h2>{t.relatedPubs}</h2>
+    {pubs.length ? <ul class="pub-list">{pubs.map((p) => <PubItem pub={p} lang={lang} />)}</ul> : <p class="muted">{t.noneYet}</p>}
+  </section>
+
+  <p class="notice">{t.privacy}</p>
+  <PubScripts />
+</Base>

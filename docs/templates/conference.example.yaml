@@ -1,0 +1,14 @@
+# Copy into src/data/conferences.yaml
+- id: 2027-kosmi-spring-poster   # unique name
+  visibility: public
+  format: poster                 # oral | poster | invited
+  date: 2027-06-23               # conference (or session) date; the month is shown
+  title: "Exact title as on the abstract"
+  authors: [Mingyeong Kim, Co Author, Tae Hoon Kong]   # abstract order; * equal contribution, † corresponding
+  event: "2027 Spring Conference of the Korean Society of Medical Informatics (KOSMI)"   # official name
+  eventUrl: ""                   # optional
+  location: "City, Republic of Korea"
+  scope: domestic                # international | domestic (not displayed; for your records)
+  poster: ""                     # optional: /files/posters/2027-kosmi.pdf
+  slides: ""                     # optional
+  award: ""                      # e.g. "Best Poster Award"

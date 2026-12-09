@@ -1,0 +1,8 @@
+- id: 2027-06-apcmbe
+  visibility: public
+  date: 2027-06-12
+  type: presentation   # presentation | project | accepted | published | award | program | education | other
+  text:
+    en: Presented a poster at **APCMBE 2027**.   # Markdown (bold, links) allowed
+    ko: APCMBE 2027에서 포스터 발표를 했습니다.
+  link: ""             # optional

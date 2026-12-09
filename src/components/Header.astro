@@ -1,0 +1,77 @@
+---
+import Icon from './Icon.astro';
+import { href, switchLangPath, ui, type Lang } from '../i18n/ui';
+import { getProfile } from '../lib/data';
+
+interface Props { lang: Lang; active: string }
+const { lang, active } = Astro.props;
+const t = ui[lang];
+const profile = getProfile();
+const other: Lang = lang === 'en' ? 'ko' : 'en';
+
+const primary = [
+  { key: 'home', path: '' },
+  { key: 'research', path: 'research/' },
+  { key: 'publications', path: 'publications/' },
+  { key: 'conferences', path: 'conferences/' },
+  { key: 'news', path: 'news/' },
+  { key: 'cv', path: 'cv/' },
+] as const;
+const secondary = [
+  { key: 'experience', path: 'experience/' },
+  { key: 'contact', path: 'contact/' },
+] as const;
+const moreActive = secondary.some((s) => s.key === active);
+const cur = (k: string) => (k === active ? 'page' : undefined);
+---
+<header class="site-header">
+  <div class="container bar">
+    <a class="brand" href={href(lang)}>
+      {profile.name.en}{profile.name.ko && <span class="brand-ko" lang="ko">{profile.name.ko}</span>}
+    </a>
+
+    <nav class="nav desktop" aria-label="Primary">
+      {primary.map((i) => <a href={href(lang, i.path)} aria-current={cur(i.key)}>{t.nav[i.key]}</a>)}
+      <details class:list={['more', { 'is-active': moreActive }]} data-autoclose>
+        <summary aria-haspopup="true">{t.nav.more}<span class="chev"><Icon name="chevron" size={14} /></span></summary>
+        <div class="menu">
+          {secondary.map((i) => <a href={href(lang, i.path)} aria-current={cur(i.key)}>{t.nav[i.key]}</a>)}
+        </div>
+      </details>
+    </nav>
+
+    <div class="tools">
+      <a class="lang-link" href={active ? switchLangPath(Astro.url.pathname, other) : href(other)} hreflang={other} lang={other} aria-label={t.langSwitchLabel}>{t.langSwitch}</a>
+      <button class="icon-btn theme-toggle" type="button" aria-label={t.themeToggle} title={t.themeToggle}>
+        <span class="to-dark"><Icon name="moon" size={18} /></span><span class="to-light"><Icon name="sun" size={18} /></span>
+      </button>
+      <details class="mobile-nav" data-autoclose>
+        <summary class="icon-btn" aria-label={t.menu}><Icon name="menu" size={20} /></summary>
+        <nav class="panel" aria-label="Mobile">
+          {primary.map((i) => <a href={href(lang, i.path)} aria-current={cur(i.key)}>{t.nav[i.key]}</a>)}
+          <hr />
+          {secondary.map((i) => <a href={href(lang, i.path)} aria-current={cur(i.key)}>{t.nav[i.key]}</a>)}
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>
+
+<script>
+  // Theme toggle (the initial theme is set inline in <head> to avoid a flash).
+  document.querySelector('.theme-toggle')?.addEventListener('click', () => {
+    const root = document.documentElement;
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try { localStorage.setItem('theme', next); } catch {}
+  });
+  // Close dropdown menus on outside click or Escape.
+  const menus = [...document.querySelectorAll<HTMLDetailsElement>('details[data-autoclose]')];
+  document.addEventListener('click', (e) => {
+    for (const d of menus) if (d.open && !d.contains(e.target as Node)) d.open = false;
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    for (const d of menus) if (d.open) { d.open = false; d.querySelector('summary')?.focus(); }
+  });
+</script>

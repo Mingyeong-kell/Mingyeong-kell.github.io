@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import { href, ui, type Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang].notFound;
+---
+<Base lang={lang} active="" title={t.title}>
+  <h1>{t.title}</h1>
+  <p class="lede muted">{t.text}</p>
+  <p><a class="btn" href={href(lang)}>{t.home}</a></p>
+</Base>

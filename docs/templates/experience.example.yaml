@@ -1,0 +1,13 @@
+- id: 2027-summer-germany
+  visibility: public
+  category: international   # research | professional | international
+  role: { en: "Visiting Researcher", ko: "방문 연구원" }
+  organization: { en: "Lab, University", ko: "연구실, 대학교" }
+  url: ""
+  location: { en: "City, Country", ko: "도시, 국가" }
+  start: 2027-07
+  end: 2027-08
+  supervisor: { en: "Prof. Name", ko: "교수명" }
+  highlights:
+    - { en: "What you did.", ko: "주요 활동." }
+  logo: ""   # only with permission

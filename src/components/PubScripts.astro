@@ -1,0 +1,29 @@
+<script>
+  // Abstract / BibTeX toggles and BibTeX copy buttons.
+  document.addEventListener('click', async (e) => {
+    const target = e.target as HTMLElement;
+    const toggle = target.closest<HTMLButtonElement>('[data-toggle]');
+    if (toggle) {
+      const item = toggle.closest('.pub');
+      const panel = item?.querySelector<HTMLElement>(`[data-panel="${toggle.dataset.toggle}"]`);
+      if (!panel) return;
+      const open = toggle.getAttribute('aria-expanded') !== 'true';
+      toggle.setAttribute('aria-expanded', String(open));
+      panel.hidden = !open;
+      return;
+    }
+    const copy = target.closest<HTMLButtonElement>('[data-copy]');
+    if (copy) {
+      const text = copy.parentElement?.querySelector('pre')?.textContent ?? '';
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch {
+        const ta = Object.assign(document.createElement('textarea'), { value: text });
+        document.body.append(ta); ta.select(); document.execCommand('copy'); ta.remove();
+      }
+      const label = copy.lastChild as Text;
+      label.textContent = copy.dataset.done ?? 'Copied';
+      setTimeout(() => (label.textContent = copy.dataset.label ?? 'Copy'), 1500);
+    }
+  });
+</script>

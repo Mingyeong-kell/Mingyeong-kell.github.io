@@ -1,0 +1,142 @@
+---
+/**
+ * Web CV. Every section is generated from the same YAML files as the rest
+ * of the site, so the CV is always consistent with the other pages.
+ * Empty sections are omitted.
+ */
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import DraftNote from '../components/DraftNote.astro';
+import ConfList from '../components/ConfList.astro';
+import { asset, formatDate, formatRange, tr, ui, type Lang } from '../i18n/ui';
+import {
+  getConferences, getEducation, getExperience, getInterests, getProfile, getPublications, getSkills,
+} from '../lib/data';
+import { authorsHtml, doiUrl } from '../lib/format';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang].cv;
+const p = getProfile();
+const edu = getEducation();
+const exp = getExperience();
+const pubs = getPublications().filter((x) => x.status !== 'under_review' || x.isDraft);
+const venueTail = (x: (typeof pubs)[number]) =>
+  [x.volume ? `${x.volume}${x.issue ? `(${x.issue})` : ''}` : '', x.pages?.replace(/-/g, '–'), String(x.year)].filter(Boolean).join(', ');
+const confs = getConferences();
+const confGroups = (['oral', 'poster', 'invited'] as const).map((f) => ({ key: f, items: confs.filter((c) => c.format === f) })).filter((g) => g.items.length);
+const skills = getSkills();
+const interests = getInterests().layers.flatMap((l) => l.items);
+const updated = new Date().toISOString().slice(0, 10);
+const L = p.links;
+---
+<Base lang={lang} active="cv" title={t.title} sidebar={false}>
+  <div style="max-width: 52rem">
+    <header class="cv-head">
+      <div>
+        <h1>{p.name.en}{p.name.ko && <span class="muted" style="font-size:.6em;font-family:var(--font-sans);font-weight:400;margin-left:.6rem">{p.name.ko}</span>}</h1>
+        <p class="contact">
+          {tr(p.position, lang)}, {tr(p.department, lang)}, {tr(p.university, lang)}{p.campus && <>, {tr(p.campus, lang)}</>}<br />
+          {p.lab.name} · {tr(p.location, lang)}
+          {L.email && <><br /><a href={`mailto:${L.email}`}>{L.email}</a></>}
+          {L.github && <> · <a href={L.github}>GitHub</a></>}
+          {L.googleScholar && <> · <a href={L.googleScholar}>Google Scholar</a></>}
+          {L.orcid && <> · <a href={L.orcid}>ORCID</a></>}
+          {L.linkedin && <> · <a href={L.linkedin}>LinkedIn</a></>}
+        </p>
+      </div>
+      <div class="no-print" style="display:flex;gap:.5rem;flex-wrap:wrap;align-items:center">
+        {p.cvPdf ? (
+          <a class="btn primary" href={asset(p.cvPdf)} download><Icon name="download" />{ui[lang].downloadCv}</a>
+        ) : (
+          <span class="muted" style="font-size:.85rem">{t.pdfPending}</span>
+        )}
+        <button class="btn" type="button" id="print-cv"><Icon name="print" />{t.print}</button>
+      </div>
+    </header>
+
+    <section class="cv-section">
+      <h2>{t.education}</h2>
+      {edu.map((e) => (
+        <div class:list={['cv-row', { 'is-draft': e.isDraft }]}>
+          <div class="when">{formatRange(e.start, e.end, lang, e.expected)}</div>
+          <div>
+            <h3>{tr(e.degree, lang)} <DraftNote lang={lang} show={e.isDraft} /></h3>
+            <p>{tr(e.institution, lang)}{e.location && <>, {tr(e.location, lang)}</>}</p>
+            {e.details.length > 0 && <p class="muted">{e.details.map((d) => tr(d, lang)).join(' · ')}</p>}
+            {e.advisor && <p class="muted">{ui[lang].advisor}: {tr(e.advisor, lang)}</p>}
+          </div>
+        </div>
+      ))}
+    </section>
+
+    <section class="cv-section">
+      <h2>{t.interests}</h2>
+      <p>{interests.map((i) => tr(i.name, lang)).join(' · ')}</p>
+    </section>
+
+    {exp.length > 0 && (
+      <section class="cv-section">
+        <h2>{t.research}</h2>
+        {exp.map((x) => (
+          <div class:list={['cv-row', { 'is-draft': x.isDraft }]}>
+            <div class="when">{formatRange(x.start, x.end, lang)}</div>
+            <div>
+              <h3>{tr(x.role, lang)}, {tr(x.organization, lang)}</h3>
+              {x.supervisor && <p class="muted">{ui[lang].exp.supervisor}: {tr(x.supervisor, lang)}</p>}
+              {x.highlights.length > 0 && <ul>{x.highlights.map((h) => <li>{tr(h, lang)}</li>)}</ul>}
+            </div>
+          </div>
+        ))}
+      </section>
+    )}
+
+    {pubs.length > 0 && (
+      <section class="cv-section">
+        <h2>{t.publications}</h2>
+        <ol class="cv-list" reversed>
+          {pubs.map((x) => (
+            <li class:list={{ 'is-draft': x.isDraft }}>
+              <span set:html={authorsHtml(x.authors)} />. {x.title}. <em>{x.venue}</em>, {venueTail(x)}.
+              {x.status !== 'published' && <> [{ui[lang].pubs.status[x.status]}]</>}
+              {x.doi && <> <a href={doiUrl(x.doi)}>doi:{x.doi.replace(/^https?:\/\/(dx\.)?doi\.org\//, '')}</a></>}
+              <DraftNote lang={lang} show={x.isDraft} />
+            </li>
+          ))}
+        </ol>
+      </section>
+    )}
+
+    {confs.length > 0 && (
+      <section class="cv-section">
+        <h2>{t.presentations}</h2>
+        {confGroups.map((g) => (
+          <>
+            <h3 class="cv-sub">{ui[lang].conf[g.key]}</h3>
+            <ConfList items={g.items} lang={lang} headingLevel="h4" />
+          </>
+        ))}
+      </section>
+    )}
+
+    <section class="cv-section">
+      <h2>{t.skills}</h2>
+      <div class="skills">
+        {skills.groups.map((g) => <div class="row"><strong>{tr(g.label, lang)}</strong><span>{g.items.join(' · ')}</span></div>)}
+      </div>
+    </section>
+
+    {skills.languages.length > 0 && (
+      <section class="cv-section">
+        <h2>{t.languages}</h2>
+        <div class="skills">
+          {skills.languages.map((l) => <div class="row"><strong>{tr(l.name, lang)}</strong><span>{tr(l.level, lang)}</span></div>)}
+        </div>
+      </section>
+    )}
+
+    <p class="muted" style="font-size:.8rem">{t.updated}: {updated}</p>
+  </div>
+</Base>
+<script>
+  document.getElementById('print-cv')?.addEventListener('click', () => window.print());
+</script>

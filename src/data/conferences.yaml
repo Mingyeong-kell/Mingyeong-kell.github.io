@@ -1,0 +1,76 @@
+# =====================================================================
+# Conference presentations (Conferences page + CV)
+# ---------------------------------------------------------------------
+# Shown as:   Oral  -> 2026 -> Oct  Title / authors / conference, place
+#             Poster -> 2026 -> Nov ...
+# format : oral | poster | invited
+# date   : the conference (or your session) date, YYYY-MM-DD or YYYY-MM
+# authors: in the order printed on the abstract. Your name is highlighted
+#          automatically; * = equal contribution, † = corresponding.
+# Source: ONAIR Lab conference board (onair.yonsei.ac.kr) + conference websites.
+# =====================================================================
+
+# ------------------------------------------------------------ Oral
+- id: 2026-korl-fall-eya4
+  visibility: public
+  format: oral
+  date: 2026-10-23
+  title: "Transcriptome-Wide Association Prioritizes EYA4 Despite Limited Colocalization Support in Meniere Disease"
+  authors: [Mingyeong Kim, Semi Hwang, Tae Hoon Kong]
+  event: "2026 Fall Congress of the Korean Society of Otorhinolaryngology-Head and Neck Surgery"
+  eventUrl: https://korl.or.kr/workshop/2026fall/
+  location: "Busan (BPEX), Republic of Korea"
+  scope: domestic
+
+- id: 2026-politzer-visualization
+  visibility: public
+  format: oral
+  date: 2026-11-04
+  title: "Explainable Multimodal Visualization of Vestibulo-Auditory Function: Clinical Validation of Polar Plot-Based Representation and 3D Anatomical Mapping"
+  authors: [Mingyeong Kim, Tae Hoon Kong]
+  event: "35th Politzer Society Meeting (Politzer 2026 Seoul)"
+  eventUrl: https://www.politzer2026.org/
+  location: "Seoul, Republic of Korea"
+  scope: international
+
+- id: 2026-ifos-visualization
+  visibility: public
+  format: oral
+  date: 2026-09-09
+  title: "Explainable Multimodal Visualization of Vestibulo-Auditory Function: Clinical Validation of Polar Plot-Based Representation and 3D Anatomical Mapping"
+  authors: [Mingyeong Kim, Tae Hoon Kong]
+  event: "XXIII World Congress of Otorhinolaryngology – Head and Neck Surgery (IFOS 2026)"
+  location: "Istanbul, Türkiye"
+  scope: international
+
+# ---------------------------------------------------------- Poster
+- id: 2026-apcmbe-polar-plot
+  visibility: public
+  format: poster
+  date: 2026-11-04
+  title: "A Polar Plot-Based Framework for Integrated Multimodal Assessment of Vestibulo-Auditory Function"
+  authors: [Mingyeong Kim, Tae Hoon Kong]
+  event: "13th Asian Pacific Conference on Medical and Biological Engineering (APCMBE 2026)"
+  eventUrl: https://apcmbe2026.org/
+  location: "Daegu, Republic of Korea"
+  scope: international
+
+- id: 2026-kosombe-spring-mctsib
+  visibility: public
+  format: poster
+  date: 2026-05-07
+  title: "Correlation and Diagnostic Agreement between Instrumented mCTSIB and Posturography: Implications for Screening Strategy in Vestibular Assessment"
+  authors: [Mingyeong Kim, Eun Kyung Jeon, Tae Hoon Kong]
+  event: "2026 Spring Conference of the Korean Society of Medical and Biological Engineering"
+  location: "Jeju, Republic of Korea"
+  scope: domestic
+
+- id: 2026-icorl-mctsib-gatekeeper
+  visibility: public
+  format: poster
+  date: 2026-04-17
+  title: "Why MCTSIB Is Not a Replacement but a Gatekeeper Test for Posturography in Vestibular Assessment"
+  authors: [Eun Kyung Jeon, Mingyeong Kim, Dong Yeon Lee, Jeong Woo Lee, An Bin Jin, Tae Hoon Kong]
+  event: "International Congress of ORL-HNS 2026 (ICORL 2026)"
+  location: "Goyang, Republic of Korea"
+  scope: international

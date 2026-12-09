@@ -1,0 +1,28 @@
+# build output
+dist/
+.astro/
+
+# dependencies
+node_modules/
+
+# logs
+npm-debug.log*
+
+# environment
+.env
+.env.*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# ------------------------------------------------------------------
+# PRIVATE DATA — never committed, never deployed.
+# Drafts, unconfirmed entries and manuscripts under review live here.
+# Only `npm run dev:private` on your own computer reads this folder.
+# ------------------------------------------------------------------
+src/data/private/*
+!src/data/private/README.md

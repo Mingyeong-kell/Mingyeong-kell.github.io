@@ -1,0 +1,57 @@
+# =====================================================================
+# News — a running log of what happened, shown newest first
+# (Home shows the latest few; the News page shows everything by year).
+#
+#   date: 2026-12        -> shown as 2026.12
+#   date: 2026-10-23     -> shown as 2026.10.23
+#   text: one sentence in each language. **bold** and [links](https://...) work.
+#
+# Add only things that actually happened. Copy the block below to add one:
+#
+# - id: 2026-12-something        # any unique name
+#   visibility: public
+#   date: 2026-12
+#   type: other                  # presentation | project | accepted | published | award | program | education | other
+#   text:
+#     en: Started a new project on ...
+#     ko: ... 연구를 시작했습니다.
+# =====================================================================
+- id: 2026-03-ms-start
+  visibility: public
+  date: 2026-03
+  type: education
+  text:
+    en: Started the M.S. program in Bio-AI Convergence at Yonsei University and joined the [ONAIR Lab](https://onair.yonsei.ac.kr/), advised by Prof. Tae Hoon Kong.
+    ko: 연세대학교 바이오AI융합학과 석사과정에 입학하여 공태훈 교수님의 [ONAIR Lab](https://onair.yonsei.ac.kr/)에 합류했습니다.
+
+- id: 2026-10-korl-oral
+  visibility: public
+  date: 2026-10
+  type: presentation
+  text:
+    en: Gave an oral presentation on transcriptome-wide association analysis of Ménière disease at the 2026 Fall Congress of the Korean Society of Otorhinolaryngology-Head and Neck Surgery, Busan.
+    ko: 대한이비인후과학회 2026 추계학술대회(부산)에서 메니에르병 전사체 연관분석 연구를 구연 발표했습니다.
+
+- id: 2026-09-ifos-oral
+  visibility: public
+  date: 2026-09
+  type: presentation
+  text:
+    en: Gave an oral presentation on explainable multimodal visualization of vestibulo-auditory function at IFOS 2026, the XXIII World Congress of Otorhinolaryngology – Head and Neck Surgery, Istanbul.
+    ko: 이스탄불에서 열린 제23차 세계이비인후과학회(IFOS 2026)에서 전정·청각 기능의 설명 가능한 멀티모달 시각화 연구를 구연 발표했습니다.
+
+- id: 2026-11-politzer-apcmbe
+  visibility: public
+  date: 2026-11
+  type: presentation
+  text:
+    en: Gave an oral presentation at the 35th Politzer Society Meeting (Seoul) and presented a poster at APCMBE 2026 (Daegu).
+    ko: 제35차 Politzer Society Meeting(서울)에서 구연 발표를, APCMBE 2026(대구)에서 포스터 발표를 했습니다.
+
+- id: 2026-09-frontiers-paper
+  visibility: public
+  date: 2026-09
+  type: published
+  text:
+    en: Our paper on caloric canal paresis thresholds and vHIT-defined acute unilateral vestibular dysfunction was published in *Frontiers in Neurology*.
+    ko: 온도안진검사 반고리관 마비 기준값과 vHIT 기반 급성 일측성 전정기능저하에 관한 공저 논문이 *Frontiers in Neurology*에 게재되었습니다.

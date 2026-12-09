@@ -1,0 +1,20 @@
+- id: new-project               # becomes the URL: /research/new-project/
+  visibility: public
+  order: 6                      # position on the Research page
+  status: planned               # ongoing | planned | completed
+  since: 2027-03
+  title: { en: "English title", ko: "한글 제목" }
+  summary: { en: "One sentence.", ko: "한 문장 요약." }
+  overview: { en: "Paragraph.", ko: "문단." }
+  objective: { en: "Objective.", ko: "연구 목적." }
+  methods: [Method A, Method B]
+  pipeline: [Step 1, Step 2, Step 3, Step 4]   # drawn as the schematic when no figure is set
+  keywords: [keyword one, keyword two]
+  areas: [medical-ai]
+  figure: null                  # or { src: /images/research/new-project.png, alt: {en: "...", ko: "..."}, caption: {en: "...", ko: "..."} }
+  github: ""
+  details:
+    en: |
+      **Approach.** Markdown allowed.
+    ko: |
+      **접근법.** 마크다운 사용 가능.

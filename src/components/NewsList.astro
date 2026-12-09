@@ -1,0 +1,22 @@
+---
+import DraftNote from './DraftNote.astro';
+import { tr, type Lang } from '../i18n/ui';
+import { mdInline } from '../lib/format';
+import type { News } from '../lib/data';
+interface Props { items: News[]; lang: Lang }
+const { items, lang } = Astro.props;
+// "2026-12" -> "2026.12", "2026-10-23" -> "2026.10.23"
+const dot = (d: string) => d.replace(/-/g, '.');
+---
+<ul class="news-list">
+  {items.map((n) => (
+    <li class:list={{ 'is-draft': n.isDraft }}>
+      <time datetime={n.date}>{dot(n.date)}</time>
+      <div>
+        <span set:html={mdInline(tr(n.text, lang))} />
+        {n.link && <> <a href={n.link} aria-label={lang === 'ko' ? '자세히' : 'Details'}>→</a></>}
+        <DraftNote lang={lang} show={n.isDraft} />
+      </div>
+    </li>
+  ))}
+</ul>

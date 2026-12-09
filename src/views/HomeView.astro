@@ -1,0 +1,87 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import NewsList from '../components/NewsList.astro';
+import InterestMap from '../components/InterestMap.astro';
+import PubItem from '../components/PubItem.astro';
+import PubScripts from '../components/PubScripts.astro';
+import EmptyState from '../components/EmptyState.astro';
+import DraftNote from '../components/DraftNote.astro';
+import { href, tr, ui, formatDate, type Lang } from '../i18n/ui';
+import { getInterests, getNews, getProfile, getPublications, getResearch, getSite } from '../lib/data';
+import { md } from '../lib/format';
+import { personLd } from '../lib/jsonld';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const site = getSite();
+const profile = getProfile();
+const interests = getInterests();
+const research = getResearch();
+const news = getNews().slice(0, site.home.newsCount);
+const allPubs = getPublications();
+// Only papers explicitly marked `selected: true` in publications.yaml; the section is hidden when there are none.
+const selected = allPubs.filter((p) => p.selected && p.status !== 'under_review').slice(0, site.home.selectedPublicationsCount);
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+<Base lang={lang} active="home" isHome ogType="profile" jsonLd={personLd(new URL(import.meta.env.BASE_URL, Astro.site).href)}>
+  <section class="section" aria-labelledby="about">
+    <h2 id="about" class="visually-hidden">{t.home.about}</h2>
+    <p class="statement">{tr(interests.statement, lang)}</p>
+    <div class="prose" set:html={md(tr(profile.about, lang))} />
+    {profile.openTo && tr(profile.openTo, lang) && (
+      <p class="muted">{tr(profile.openTo, lang)} <a href={href(lang, 'contact/')}>{t.nav.contact} →</a></p>
+    )}
+  </section>
+
+  <section class="section" aria-labelledby="interests">
+    <div class="section-title"><h2 id="interests">{t.home.interests}</h2></div>
+    <InterestMap lang={lang} />
+  </section>
+
+  {research.length > 0 && (
+  <section class="section" aria-labelledby="current-research">
+    <div class="section-title">
+      <h2 id="current-research">{t.home.selectedResearch}</h2>
+      <a href={href(lang, 'research/')}>{t.home.allResearch} →</a>
+    </div>
+    <div class="research-list">
+      {research.map((r, i) => (
+        <article class:list={['research-item', { 'is-draft': r.isDraft }]}>
+          <div class="num" aria-hidden="true">{pad(i + 1)}</div>
+          <div>
+            <h3><a href={href(lang, `research/${r.id}/`)}>{tr(r.title, lang)}</a></h3>
+            <p>{tr(r.summary, lang)}</p>
+            <div class="research-meta">
+              <span class:list={['status-dot', r.status]}>{t.research.statusLabel[r.status]}</span>
+              <span class="sep">|</span>
+              <span>{r.keywords.slice(0, 4).join(' · ')}</span>
+              <DraftNote lang={lang} show={r.isDraft} />
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+  )}
+
+  <section class="section" aria-labelledby="recent-news">
+    <div class="section-title">
+      <h2 id="recent-news">{t.home.news}</h2>
+      <a href={href(lang, 'news/')}>{t.home.allNews} →</a>
+    </div>
+    {news.length ? <NewsList items={news} lang={lang} /> : <EmptyState text={t.news.empty} />}
+  </section>
+
+  {selected.length > 0 && (
+    <section class="section" aria-labelledby="selected-pubs">
+      <div class="section-title">
+        <h2 id="selected-pubs">{t.home.selectedPubs}</h2>
+        <a href={href(lang, 'publications/')}>{t.home.allPubs} →</a>
+      </div>
+      <ul class="pub-list">{selected.map((p) => <PubItem pub={p} lang={lang} />)}</ul>
+      <PubScripts />
+    </section>
+  )}
+</Base>

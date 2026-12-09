@@ -1,0 +1,29 @@
+# =====================================================================
+# Publications
+# ---------------------------------------------------------------------
+# Empty on purpose: only add a paper once it is published, accepted,
+# or posted as a preprint. Copy the template in
+# docs/templates/publication.example.yaml.
+#
+# Manuscripts UNDER REVIEW belong in src/data/private/publications.yaml
+# (never committed). They are not shown unless you explicitly enable
+# `showUnderReview` in site.yaml AND move the entry here.
+# =====================================================================
+- id: lee2026caloric
+  visibility: public
+  type: journal
+  status: published
+  year: 2026
+  date: 2026-09-14
+  title: "Caloric canal paresis thresholds in relation to vHIT-defined acute unilateral vestibular dysfunction: a retrospective analysis"
+  authors: [Jae Woo Lee, Mingyeong Kim, Gi-Sung Nam, Hyun Su Lee, Young Joon Seo, Tae Hoon Kong†]
+  venue: "Frontiers in Neurology"
+  volume: "17"
+  pages: "1893212"   # article number
+  summary:
+    en: "A retrospective study of patients with acute vertigo comparing caloric canal-paresis cutoffs against vHIT-defined acute unilateral vestibular dysfunction."
+    ko: "급성 어지럼 환자에서 vHIT로 정의한 급성 일측성 전정기능저하를 기준으로 온도안진검사 반고리관 마비 기준값을 비교한 후향적 연구입니다."
+  doi: 10.3389/fneur.2026.1893212
+  pdf: https://www.frontiersin.org/journals/neurology/articles/10.3389/fneur.2026.1893212/pdf
+  areas: [biomedical-data-science]
+  selected: true

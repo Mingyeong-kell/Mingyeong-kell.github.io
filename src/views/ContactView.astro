@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { tr, ui, type Lang } from '../i18n/ui';
+import { getProfile } from '../lib/data';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang].contact;
+const p = getProfile();
+const L = p.links;
+const profiles = [
+  { key: 'googleScholar', label: 'Google Scholar', icon: 'scholar' },
+  { key: 'github', label: 'GitHub', icon: 'github' },
+  { key: 'orcid', label: 'ORCID', icon: 'orcid' },
+  { key: 'linkedin', label: 'LinkedIn', icon: 'linkedin' },
+] as const;
+const active = profiles.filter((x) => L[x.key]);
+---
+<Base lang={lang} active="contact" title={t.title} description={t.intro}>
+  <header class="page-head"><h1>{t.title}</h1><p class="lede">{t.intro}</p></header>
+
+  <section class="section">
+    <p class="eyebrow">{ui[lang].email}</p>
+    {L.email ? <p class="big-email"><a href={`mailto:${L.email}`}>{L.email}</a></p> : <p class="empty">{t.noEmail}</p>}
+  </section>
+
+  <div class="contact-grid">
+    <div class="contact-card">
+      <h2>{t.affiliation}</h2>
+      <p>{tr(p.position, lang)}<br />{tr(p.department, lang)}<br />{tr(p.university, lang)}{p.campus && <>, {tr(p.campus, lang)}</>}<br /><span class="muted">{tr(p.location, lang)}</span></p>
+    </div>
+    <div class="contact-card">
+      <h2>{t.lab}</h2>
+      <p>{p.lab.url ? <a href={p.lab.url} target="_blank" rel="noopener">{p.lab.name}</a> : p.lab.name}<br /><span class="muted">{ui[lang].advisor}: {tr(p.advisor.name, lang)}</span></p>
+    </div>
+  </div>
+
+  {active.length > 0 && (
+    <section class="section">
+      <div class="section-title"><h2>{t.profiles}</h2></div>
+      <ul class="meta-list">
+        {active.map((x) => <li><Icon name={x.icon} /><a href={L[x.key]} target="_blank" rel="noopener me">{x.label}</a></li>)}
+      </ul>
+    </section>
+  )}
+</Base>
