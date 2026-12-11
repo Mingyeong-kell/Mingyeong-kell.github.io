@@ -56,7 +56,7 @@ photo: /images/profile/mingyeong-kim.jpg
 links:
   email: min06086@yonsei.ac.kr
   googleScholar: https://scholar.google.com/citations?user=ABXetTIAAAAJ&hl=en
-  github: https://github.com/Mingyeong-kell
+  github: "" #https://github.com/Mingyeong-kell
   orcid: https://orcid.org/0009-0008-9081-0221
   linkedin: "" # e.g. https://www.linkedin.com/in/your-id
 
